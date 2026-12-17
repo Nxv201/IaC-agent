@@ -58,6 +58,12 @@ platform-lead → cloud-architect (nếu đổi topology) → iac-engineer / k8s
   → plan → cloud-security-engineer + finops-analyst → change-gatekeeper → con người apply
 ```
 
+## Demo: học qua một dự án
+
+[`examples/demo-shop`](examples/demo-shop/README.md) đi qua cả vòng đời hạ tầng của một API nhỏ: cài agent trên Windows,
+sinh Terraform VPC/EKS/RDS và chạy `plan` không cần tài khoản AWS, đưa service lên EKS bằng Argo CD, dựng Prometheus/Grafana và SLO,
+rồi giả lập sự cố và viết postmortem. Mỗi bước có prompt, kết quả mẫu và giải thích tiếng Việt.
+
 ## Tài liệu
 
 Người mới bắt đầu nên đọc [docs/](docs/README.md): khái niệm nền (plan và apply, GitOps, SLO, FinOps, SecOps…), ví dụ gọi agent và bản đồ vai trò.

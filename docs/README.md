@@ -9,6 +9,10 @@ agent áp dụng nó.
 1. [Bắt đầu nhanh](getting-started.md): cài agent, gọi agent đầu tiên, các ví dụ thường dùng.
 2. [Tổng quan các agent](agents-overview.md): ai làm gì, ai bàn giao cho ai, nên gọi agent nào.
 
+## Học qua demo
+
+[Demo demo-shop](../examples/demo-shop/README.md): làm theo 5 bước, từ cài đặt tới postmortem, với code và kết quả mẫu đã commit sẵn.
+
 ## Workflows
 
 [Các kịch bản nhiều agent](workflows/README.md) cho các việc lặp lại: thay đổi hạ tầng, xử lý sự cố, phát hiện drift, kiểm toán chi phí, rà soát bảo mật, đưa service mới lên production, và nhóm SRE: dựng giám sát, định nghĩa SLO, giảm cảnh báo ồn, postmortem, rà soát năng lực. Mỗi bài giải thích lý do của từng bước.

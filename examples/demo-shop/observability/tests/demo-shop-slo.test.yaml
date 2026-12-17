@@ -1,0 +1,83 @@
+# Unit test cho rule SLO: promtool test rules observability/tests/demo-shop-slo.test.yaml
+# (chạy scripts/check-all.sh, script đó sinh file rule trong .generated/ trước).
+rule_files:
+  - .generated/demo-shop-slo.rules.yaml
+
+evaluation_interval: 30s
+
+tests:
+  # 1. Khỏe: 0.1% lỗi, dưới budget 0.5% -> không có cảnh báo nào.
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="demo-shop",route="/orders",method="POST",code="201"}'
+        values: '0+999x120'
+      - series: 'http_requests_total{service="demo-shop",route="/orders",method="POST",code="500"}'
+        values: '0+1x120'
+    alert_rule_test:
+      - eval_time: 2h
+        alertname: DemoShopAvailabilityBudgetBurnFast
+        exp_alerts: []
+      - eval_time: 2h
+        alertname: DemoShopAvailabilityBudgetBurnSlow
+        exp_alerts: []
+
+  # 2. Đốt nhanh: 10% lỗi (burn rate 20 > 14.4) -> page sau vài phút.
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="demo-shop",route="/orders",method="POST",code="201"}'
+        values: '0+90x30'
+      - series: 'http_requests_total{service="demo-shop",route="/orders",method="POST",code="500"}'
+        values: '0+10x30'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: DemoShopAvailabilityBudgetBurnFast
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: DemoShopAvailabilityBudgetBurnFast
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              team: shop
+              service: demo-shop
+              slo: availability
+            exp_annotations:
+              summary: "demo-shop đang đốt error budget availability rất nhanh"
+              description: "Tỷ lệ lỗi 5xx trong 1h là 10%. Giữ tốc độ này thì hết budget 30 ngày trong vài ngày."
+              runbook_url: "https://github.com/Nxv201/IaC-agent/blob/main/examples/demo-shop/observability/runbooks/demo-shop/slo-burn.md"
+              dashboard: "https://grafana.example.internal/d/demo-shop-slo"
+
+  # 3. Đốt chậm: 0.8% lỗi kéo dài 3 ngày (burn rate 1.6) -> chỉ ticket, không page.
+  - interval: 5m
+    input_series:
+      - series: 'http_requests_total{service="demo-shop",route="/orders",method="POST",code="201"}'
+        values: '0+992x900'
+      - series: 'http_requests_total{service="demo-shop",route="/orders",method="POST",code="500"}'
+        values: '0+8x900'
+    alert_rule_test:
+      - eval_time: 3d
+        alertname: DemoShopAvailabilityBudgetBurnFast
+        exp_alerts: []
+      - eval_time: 3d
+        alertname: DemoShopAvailabilityBudgetBurnSlow
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+              team: shop
+              service: demo-shop
+              slo: availability
+            exp_annotations:
+              summary: "demo-shop đốt error budget availability nhanh hơn mức cho phép (3 ngày)"
+              description: "Tỷ lệ lỗi 5xx trong 3 ngày là 0.8%."
+              runbook_url: "https://github.com/Nxv201/IaC-agent/blob/main/examples/demo-shop/observability/runbooks/demo-shop/slo-burn.md"
+
+  # 4. Health check lỗi không tính vào SLO.
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="demo-shop",route="/orders",method="POST",code="201"}'
+        values: '0+100x30'
+      - series: 'http_requests_total{service="demo-shop",route="/readyz",method="GET",code="503"}'
+        values: '0+100x30'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: DemoShopAvailabilityBudgetBurnFast
+        exp_alerts: []

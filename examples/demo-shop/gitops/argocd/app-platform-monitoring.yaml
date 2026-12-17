@@ -1,0 +1,19 @@
+# Rule cảnh báo nền tảng và dashboard Grafana (ConfigMap có nhãn grafana_dashboard).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-monitoring
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Nxv201/IaC-agent.git
+    targetRevision: main
+    path: examples/demo-shop/gitops/platform/monitoring
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

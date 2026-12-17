@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+resources:
+  - externalsecrets.yaml
+configMapGenerator:
+  # Sidecar của Grafana tự nạp mọi ConfigMap có nhãn grafana_dashboard.
+  - name: dashboard-demo-shop
+    files:
+      - dashboards/demo-shop.json
+    options:
+      labels:
+        grafana_dashboard: "1"
+      disableNameSuffixHash: true

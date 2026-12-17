@@ -1,0 +1,16 @@
+# Chạy thử ứng dụng trên máy (không liên quan tới AWS): docker compose up --build
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: local-only-password
+    ports: ["5432:5432"]
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://shop:local-only-password@db:5432/shop
+      DB_POOL_MAX: "5"
+    ports: ["8080:8080"]
+    depends_on: [db]

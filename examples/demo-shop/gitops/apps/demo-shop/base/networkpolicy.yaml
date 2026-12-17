@@ -1,0 +1,40 @@
+# Mặc định chặn hết, chỉ mở những luồng cần thiết.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: demo-shop
+spec:
+  podSelector:
+    matchLabels:
+      app: demo-shop
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    # Ingress controller và Prometheus (namespace monitoring) được gọi vào cổng 8080.
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - port: 8080
+  egress:
+    # DNS
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    # PostgreSQL trong subnet db của VPC (10.20.96.0 tới 10.20.143.255, xem module network)
+    - to:
+        - ipBlock:
+            cidr: 10.20.96.0/19
+        - ipBlock:
+            cidr: 10.20.128.0/20
+      ports:
+        - port: 5432

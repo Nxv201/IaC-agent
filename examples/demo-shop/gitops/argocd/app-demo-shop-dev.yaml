@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-shop-dev
+  namespace: argocd
+spec:
+  project: demo-shop
+  source:
+    repoURL: https://github.com/Nxv201/IaC-agent.git
+    targetRevision: main
+    path: examples/demo-shop/gitops/apps/demo-shop/overlays/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-shop
+  syncPolicy:
+    # dev: tự đồng bộ khi merge vào main. prod nên để sync thủ công sau khi có người duyệt.
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
+      - ServerSideApply=true

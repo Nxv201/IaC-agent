@@ -1,0 +1,168 @@
+# SLO của demo-shop, sinh bởi workflow slo-definition (xem observability/slo/demo-shop-slo.md).
+#   Availability: 99.5% request không trả 5xx, cửa sổ 30 ngày  -> error budget 0.005
+#   Latency:      99% request nhanh hơn 300 ms, cửa sổ 30 ngày -> error budget 0.01
+# Cảnh báo multi-window multi-burn-rate: page khi đốt 2% budget trong 1h hoặc 5% trong 6h,
+# ticket khi đốt 10% trong 3 ngày.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: demo-shop-slo
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: demo-shop-slo-recording
+      interval: 30s
+      rules:
+        - record: slo:sli_error:ratio_rate5m
+          labels:
+            slo: availability
+          expr: |
+            sum by (service) (rate(http_requests_total{service="demo-shop",route!~"/healthz|/readyz",code=~"5.."}[5m]))
+            /
+            sum by (service) (rate(http_requests_total{service="demo-shop",route!~"/healthz|/readyz"}[5m]))
+        - record: slo:sli_error:ratio_rate30m
+          labels:
+            slo: availability
+          expr: |
+            sum by (service) (rate(http_requests_total{service="demo-shop",route!~"/healthz|/readyz",code=~"5.."}[30m]))
+            /
+            sum by (service) (rate(http_requests_total{service="demo-shop",route!~"/healthz|/readyz"}[30m]))
+        - record: slo:sli_error:ratio_rate1h
+          labels:
+            slo: availability
+          expr: |
+            sum by (service) (rate(http_requests_total{service="demo-shop",route!~"/healthz|/readyz",code=~"5.."}[1h]))
+            /
+            sum by (service) (rate(http_requests_total{service="demo-shop",route!~"/healthz|/readyz"}[1h]))
+        - record: slo:sli_error:ratio_rate6h
+          labels:
+            slo: availability
+          expr: |
+            sum by (service) (rate(http_requests_total{service="demo-shop",route!~"/healthz|/readyz",code=~"5.."}[6h]))
+            /
+            sum by (service) (rate(http_requests_total{service="demo-shop",route!~"/healthz|/readyz"}[6h]))
+        - record: slo:sli_error:ratio_rate3d
+          labels:
+            slo: availability
+          expr: |
+            sum by (service) (rate(http_requests_total{service="demo-shop",route!~"/healthz|/readyz",code=~"5.."}[3d]))
+            /
+            sum by (service) (rate(http_requests_total{service="demo-shop",route!~"/healthz|/readyz"}[3d]))
+        - record: slo:sli_error:ratio_rate5m
+          labels:
+            slo: latency
+          expr: |
+            1 - (
+              sum by (service) (rate(http_request_duration_seconds_bucket{service="demo-shop",route!~"/healthz|/readyz",le="0.3"}[5m]))
+              /
+              sum by (service) (rate(http_request_duration_seconds_count{service="demo-shop",route!~"/healthz|/readyz"}[5m]))
+            )
+        - record: slo:sli_error:ratio_rate30m
+          labels:
+            slo: latency
+          expr: |
+            1 - (
+              sum by (service) (rate(http_request_duration_seconds_bucket{service="demo-shop",route!~"/healthz|/readyz",le="0.3"}[30m]))
+              /
+              sum by (service) (rate(http_request_duration_seconds_count{service="demo-shop",route!~"/healthz|/readyz"}[30m]))
+            )
+        - record: slo:sli_error:ratio_rate1h
+          labels:
+            slo: latency
+          expr: |
+            1 - (
+              sum by (service) (rate(http_request_duration_seconds_bucket{service="demo-shop",route!~"/healthz|/readyz",le="0.3"}[1h]))
+              /
+              sum by (service) (rate(http_request_duration_seconds_count{service="demo-shop",route!~"/healthz|/readyz"}[1h]))
+            )
+        - record: slo:sli_error:ratio_rate6h
+          labels:
+            slo: latency
+          expr: |
+            1 - (
+              sum by (service) (rate(http_request_duration_seconds_bucket{service="demo-shop",route!~"/healthz|/readyz",le="0.3"}[6h]))
+              /
+              sum by (service) (rate(http_request_duration_seconds_count{service="demo-shop",route!~"/healthz|/readyz"}[6h]))
+            )
+        - record: slo:sli_error:ratio_rate3d
+          labels:
+            slo: latency
+          expr: |
+            1 - (
+              sum by (service) (rate(http_request_duration_seconds_bucket{service="demo-shop",route!~"/healthz|/readyz",le="0.3"}[3d]))
+              /
+              sum by (service) (rate(http_request_duration_seconds_count{service="demo-shop",route!~"/healthz|/readyz"}[3d]))
+            )
+    - name: demo-shop-slo-alerts
+      rules:
+        - alert: DemoShopAvailabilityBudgetBurnFast
+          expr: |
+            (
+              slo:sli_error:ratio_rate1h{service="demo-shop",slo="availability"} > (14.4 * 0.005)
+              and
+              slo:sli_error:ratio_rate5m{service="demo-shop",slo="availability"} > (14.4 * 0.005)
+            )
+            or
+            (
+              slo:sli_error:ratio_rate6h{service="demo-shop",slo="availability"} > (6 * 0.005)
+              and
+              slo:sli_error:ratio_rate30m{service="demo-shop",slo="availability"} > (6 * 0.005)
+            )
+          for: 2m
+          labels:
+            severity: page
+            team: shop
+          annotations:
+            summary: "demo-shop đang đốt error budget availability rất nhanh"
+            description: "Tỷ lệ lỗi 5xx trong 1h là {{ $value | humanizePercentage }}. Giữ tốc độ này thì hết budget 30 ngày trong vài ngày."
+            runbook_url: "https://github.com/Nxv201/IaC-agent/blob/main/examples/demo-shop/observability/runbooks/demo-shop/slo-burn.md"
+            dashboard: "https://grafana.example.internal/d/demo-shop-slo"
+        - alert: DemoShopAvailabilityBudgetBurnSlow
+          expr: |
+            slo:sli_error:ratio_rate3d{service="demo-shop",slo="availability"} > (1 * 0.005)
+            and
+            slo:sli_error:ratio_rate6h{service="demo-shop",slo="availability"} > (1 * 0.005)
+          for: 15m
+          labels:
+            severity: ticket
+            team: shop
+          annotations:
+            summary: "demo-shop đốt error budget availability nhanh hơn mức cho phép (3 ngày)"
+            description: "Tỷ lệ lỗi 5xx trong 3 ngày là {{ $value | humanizePercentage }}."
+            runbook_url: "https://github.com/Nxv201/IaC-agent/blob/main/examples/demo-shop/observability/runbooks/demo-shop/slo-burn.md"
+        - alert: DemoShopLatencyBudgetBurnFast
+          expr: |
+            (
+              slo:sli_error:ratio_rate1h{service="demo-shop",slo="latency"} > (14.4 * 0.01)
+              and
+              slo:sli_error:ratio_rate5m{service="demo-shop",slo="latency"} > (14.4 * 0.01)
+            )
+            or
+            (
+              slo:sli_error:ratio_rate6h{service="demo-shop",slo="latency"} > (6 * 0.01)
+              and
+              slo:sli_error:ratio_rate30m{service="demo-shop",slo="latency"} > (6 * 0.01)
+            )
+          for: 2m
+          labels:
+            severity: page
+            team: shop
+          annotations:
+            summary: "demo-shop đang đốt error budget latency rất nhanh"
+            description: "Tỷ lệ request chậm hơn 300 ms trong 1h là {{ $value | humanizePercentage }}. Giữ tốc độ này thì hết budget 30 ngày trong vài ngày."
+            runbook_url: "https://github.com/Nxv201/IaC-agent/blob/main/examples/demo-shop/observability/runbooks/demo-shop/slo-burn.md"
+            dashboard: "https://grafana.example.internal/d/demo-shop-slo"
+        - alert: DemoShopLatencyBudgetBurnSlow
+          expr: |
+            slo:sli_error:ratio_rate3d{service="demo-shop",slo="latency"} > (1 * 0.01)
+            and
+            slo:sli_error:ratio_rate6h{service="demo-shop",slo="latency"} > (1 * 0.01)
+          for: 15m
+          labels:
+            severity: ticket
+            team: shop
+          annotations:
+            summary: "demo-shop đốt error budget latency nhanh hơn mức cho phép (3 ngày)"
+            description: "Tỷ lệ request chậm hơn 300 ms trong 3 ngày là {{ $value | humanizePercentage }}."
+            runbook_url: "https://github.com/Nxv201/IaC-agent/blob/main/examples/demo-shop/observability/runbooks/demo-shop/slo-burn.md"
