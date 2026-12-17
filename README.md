@@ -45,11 +45,11 @@ Chi tiết mức quyền L0 đến L4 và các Iron Laws nằm trong
 
 ## Workflows
 
-Kịch bản nhiều agent cho các việc lặp lại, nằm trong [`workflows/`](workflows/README.md): `infra-change`, `incident-response`, `drift-detection`, `cost-audit`, `security-review`, `new-service-onboarding`. Gọi bằng `iac-agent:workflow:<tên>`. Giải thích tiếng Việt: [docs/workflows/](docs/workflows/README.md).
+Kịch bản nhiều agent cho các việc lặp lại, nằm trong [`workflows/`](workflows/README.md): `infra-change`, `incident-response`, `drift-detection`, `cost-audit`, `security-review`, `new-service-onboarding`; nhóm SRE: `observability-setup`, `slo-definition`, `alert-tuning`, `postmortem`, `capacity-review`. Gọi bằng `iac-agent:workflow:<tên>`. Giải thích tiếng Việt: [docs/workflows/](docs/workflows/README.md).
 
 ## Skills
 
-Gói kiến thức theo nền tảng trong [`skills/`](skills/), agent đọc khi cần: `terraform-aws`, `cloudformation`, `eks-gitops`, `aws-iam-security`, `aws-networking`, `observability`, `aws-cost-optimization`. Giải thích cho người mới ở [docs/skills](docs/skills/README.md).
+Gói kiến thức theo nền tảng trong [`skills/`](skills/), agent đọc khi cần: `terraform-aws`, `cloudformation`, `eks-gitops`, `aws-iam-security`, `aws-networking`, `observability`, `aws-cost-optimization`; nhóm SRE: `prometheus-promql`, `alertmanager-alerting`, `grafana-dashboards`, `slo-engineering`, `runbooks-oncall-postmortem`, `capacity-load-testing`. Giải thích cho người mới ở [docs/skills](docs/skills/README.md).
 
 ## Luồng một thay đổi hạ tầng
 

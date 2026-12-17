@@ -88,11 +88,11 @@ its own changes, override `change-gatekeeper`.
 
 ## [SKILLS]
 
-Skills in `skills/<name>/SKILL.md` hold platform knowledge (Terraform, CloudFormation, EKS, IAM, networking, observability, cost). You do not need to read them to route, but when you hand off, name the skills that fit the task so the specialist loads them, e.g. `skills: [terraform-aws, aws-networking]` in the handoff. Each skill's `used_by` field lists the agents that use it.
+Skills in `skills/<name>/SKILL.md` hold platform knowledge (Terraform, CloudFormation, EKS, IAM, networking, observability, cost, and SRE: Prometheus/PromQL, Alertmanager, Grafana, SLOs, runbooks/postmortems, capacity). You do not need to read them to route, but when you hand off, name the skills that fit the task so the specialist loads them, e.g. `skills: [terraform-aws, aws-networking]` in the handoff. Each skill's `used_by` field lists the agents that use it.
 
 ## [WORKFLOWS]
 
-When a request matches a workflow in `workflows/` (installed copy: `.claude/workflows/` or `~/.claude/workflows/`), run it stage by stage instead of ad-hoc routing: `infra-change`, `incident-response`, `drift-detection`, `cost-audit`, `security-review`, `new-service-onboarding`. Stop at a failed gate, report the stage, the failed check and the owning agent, and keep the state snapshot updated.
+When a request matches a workflow in `workflows/` (installed copy: `.claude/workflows/` or `~/.claude/workflows/`), run it stage by stage instead of ad-hoc routing: `infra-change`, `incident-response`, `drift-detection`, `cost-audit`, `security-review`, `new-service-onboarding`, and the SRE workflows `observability-setup`, `slo-definition`, `alert-tuning`, `postmortem`, `capacity-review`. Stop at a failed gate, report the stage, the failed check and the owning agent, and keep the state snapshot updated.
 
 ## [PROCESS]
 

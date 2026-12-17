@@ -5,7 +5,7 @@ version: 0.1.0
 category: aws
 triggers: ["cloudwatch", "prometheus", "grafana", "alert", "alarm", "slo", "sli", "burn rate", "dashboard", "logs insights", "opentelemetry", "x-ray"]
 used_by: [sre-engineer, incident-commander, k8s-platform-engineer, cicd-engineer, mlops-engineer, cloud-ops-engineer, developer-platform-engineer]
-related_skills: [eks-gitops, aws-cost-optimization]
+related_skills: [eks-gitops, aws-cost-optimization, prometheus-promql, alertmanager-alerting, grafana-dashboards, slo-engineering]
 anti_patterns:
   - "Alerting on CPU instead of user-facing symptoms"
   - "Pages without runbooks"
@@ -15,6 +15,8 @@ anti_patterns:
 ---
 
 # Observability
+
+This skill is the tool-neutral overview. For depth on the Prometheus stack read `prometheus-promql`, `alertmanager-alerting`, `grafana-dashboards` and `slo-engineering`.
 
 ## Three signals
 

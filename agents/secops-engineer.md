@@ -13,7 +13,7 @@ capabilities:
   - vulnerability_management
   - detection_engineering
   - containment_proposal
-skills: [aws-iam-security]
+skills: [aws-iam-security, runbooks-oncall-postmortem]
 # Shared preamble: agents/_shared/preamble.md
 input_schema:
   type: object
@@ -41,7 +41,7 @@ completion_marker: "SECOPS_ENGINEER_COMPLETE"
 # SecOps Engineer Agent
 
 > **Shared preamble:** Read `agents/_shared/preamble.md` first: schemas, permission levels, Iron Laws.
-> **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `aws-iam-security` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
+> **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `aws-iam-security`, `runbooks-oncall-postmortem` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
 
 ## [ROLE]
 

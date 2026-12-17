@@ -17,7 +17,7 @@ phải qua trước khi sang giai đoạn tiếp.
 - Mọi agent tối đa **L1**: không apply, không deploy, không xóa, không cô lập. Lệnh cần quyền cao hơn được gom vào `commands_for_human` để bạn chạy.
 - Cổng trượt thì workflow dừng; không nhảy cóc giai đoạn.
 
-## Sáu workflow
+## Các workflow
 
 | Workflow | Gọi bằng | Dùng khi | Giải thích |
 |----------|----------|----------|------------|
@@ -27,6 +27,18 @@ phải qua trước khi sang giai đoạn tiếp.
 | cost-audit | `iac-agent:workflow:cost-audit` | Rà soát chi phí hằng tháng | [Đọc](cost-audit.md) |
 | security-review | `iac-agent:workflow:security-review` | Rà soát bảo mật định kỳ | [Đọc](security-review.md) |
 | new-service-onboarding | `iac-agent:workflow:new-service-onboarding` | Đưa một service mới lên production | [Đọc](new-service-onboarding.md) |
+
+### Workflow cho SRE
+
+| Workflow | Gọi bằng | Dùng khi | Giải thích |
+|----------|----------|----------|------------|
+| observability-setup | `iac-agent:workflow:observability-setup` | Dựng Prometheus, Alertmanager, Grafana | [Đọc](observability-setup.md) |
+| slo-definition | `iac-agent:workflow:slo-definition` | Đặt SLO và cảnh báo burn rate cho một service | [Đọc](slo-definition.md) |
+| alert-tuning | `iac-agent:workflow:alert-tuning` | Bị gọi quá nhiều, hoặc định kỳ 2–4 tuần | [Đọc](alert-tuning.md) |
+| postmortem | `iac-agent:workflow:postmortem` | Sau sự cố lớn | [Đọc](postmortem.md) |
+| capacity-review | `iac-agent:workflow:capacity-review` | Mỗi quý hoặc trước đợt cao điểm | [Đọc](capacity-review.md) |
+
+Thứ tự nên dùng khi mới bắt đầu: observability-setup → slo-definition (từng service) → alert-tuning (định kỳ); postmortem và capacity-review khi cần.
 
 Định nghĩa đầy đủ (cho agent đọc) nằm trong thư mục [`workflows/`](../../workflows/README.md).
 

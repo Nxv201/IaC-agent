@@ -22,4 +22,14 @@ Shared rules for every workflow:
 | [security-review](security-review.md) | `iac-agent:workflow:security-review` | Periodic security posture review |
 | [new-service-onboarding](new-service-onboarding.md) | `iac-agent:workflow:new-service-onboarding` | Bringing a new service to production |
 
+### SRE workflows
+
+| Workflow | Trigger | Use when |
+|----------|---------|----------|
+| [observability-setup](observability-setup.md) | `iac-agent:workflow:observability-setup` | Setting up Prometheus, Alertmanager and Grafana (self-hosted or AMP/AMG) |
+| [slo-definition](slo-definition.md) | `iac-agent:workflow:slo-definition` | Defining SLOs, burn-rate alerts and SLO dashboard for one service |
+| [alert-tuning](alert-tuning.md) | `iac-agent:workflow:alert-tuning` | Too many pages, or every 2–4 weeks |
+| [postmortem](postmortem.md) | `iac-agent:workflow:postmortem` | After a significant incident |
+| [capacity-review](capacity-review.md) | `iac-agent:workflow:capacity-review` | Quarterly, or before a known traffic event |
+
 Vietnamese explanations of each workflow: [`docs/workflows/`](../docs/workflows/README.md).

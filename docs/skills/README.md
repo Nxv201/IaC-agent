@@ -86,6 +86,19 @@ theo skill terraform-aws và aws-networking. Chạy plan và tóm tắt.
 | [observability](../../skills/observability/SKILL.md) | Metrics, logs, traces; SLI và cảnh báo burn-rate ở cả CloudWatch và Prometheus | sre-engineer, incident-commander, k8s-platform-engineer, cicd-engineer, mlops-engineer, cloud-ops-engineer, developer-platform-engineer |
 | [aws-cost-optimization](../../skills/aws-cost-optimization/SKILL.md) | Cost Explorer, Infracost, các kiểu lãng phí, rightsizing, Savings Plans, Spot | finops-analyst, cloud-architect, mlops-engineer, iac-engineer, cloud-ops-engineer |
 
+## Danh sách skill SRE
+
+Nhóm skill đi sâu vào Prometheus và Grafana. Skill `observability` ở trên là phần tổng quan; các skill dưới đây là phần thực hành chi tiết.
+
+| Skill | Nội dung chính | Agent dùng |
+|-------|----------------|------------|
+| [prometheus-promql](../../skills/prometheus-promql/SKILL.md) | kube-prometheus-stack, AMP, ServiceMonitor, loại metric, cardinality, mẫu PromQL, recording rule, `promtool` | sre-engineer, k8s-platform-engineer, incident-commander, mlops-engineer, cloud-ops-engineer |
+| [alertmanager-alerting](../../skills/alertmanager-alerting/SKILL.md) | Nguyên tắc cảnh báo, page và ticket, routing, inhibit, silence, `amtool`, đo độ ồn | sre-engineer, incident-commander, k8s-platform-engineer, cloud-ops-engineer |
+| [grafana-dashboards](../../skills/grafana-dashboards/SKILL.md) | Dashboard dạng code (ConfigMap, grafana-operator, Terraform), AMG, bố cục RED/USE/SLO, biến | sre-engineer, k8s-platform-engineer, incident-commander, developer-platform-engineer, mlops-engineer |
+| [slo-engineering](../../skills/slo-engineering/SKILL.md) | Chọn SLI, tài liệu SLO, chính sách error budget, cảnh báo burn rate nhiều cửa sổ, Sloth/Pyrra | sre-engineer, incident-commander, developer-platform-engineer, mlops-engineer |
+| [runbooks-oncall-postmortem](../../skills/runbooks-oncall-postmortem/SKILL.md) | Mẫu runbook, trực ca, mẫu postmortem không đổ lỗi, việc cần làm tốt | sre-engineer, incident-commander, cloud-ops-engineer, secops-engineer |
+| [capacity-load-testing](../../skills/capacity-load-testing/SKILL.md) | Tín hiệu bão hòa, headroom, dự báo, quota AWS, load test k6 | sre-engineer, k8s-platform-engineer, cloud-architect, finops-analyst, mlops-engineer |
+
 ## Viết thêm skill
 
 1. Tạo `skills/<ten-skill>/SKILL.md` theo cấu trúc trên. Tên viết thường, nối bằng dấu gạch ngang.
