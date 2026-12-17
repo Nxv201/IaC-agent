@@ -1,0 +1,4 @@
+# Agent được cài bằng scripts/setup-claude.sh, không commit bản sao.
+.claude/
+observability/tests/.generated/
+infra/terraform/live/dev/dev.tfplan

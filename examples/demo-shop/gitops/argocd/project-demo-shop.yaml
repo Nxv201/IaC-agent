@@ -1,0 +1,16 @@
+# AppProject giới hạn ứng dụng demo-shop: chỉ lấy từ repo này, chỉ deploy vào namespace demo-shop.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: demo-shop
+  namespace: argocd
+spec:
+  description: demo-shop service
+  sourceRepos:
+    - https://github.com/Nxv201/IaC-agent.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: demo-shop
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

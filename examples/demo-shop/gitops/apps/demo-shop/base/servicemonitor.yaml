@@ -1,0 +1,16 @@
+# Báo Prometheus (kube-prometheus-stack) cào /metrics của Service demo-shop mỗi 30 giây.
+# Prometheus tự gắn nhãn service="demo-shop" cho mọi metric cào được.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: demo-shop
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app: demo-shop
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s

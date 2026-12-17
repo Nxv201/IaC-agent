@@ -1,0 +1,30 @@
+# Prometheus + Alertmanager + Grafana (sinh bởi workflow observability-setup).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kube-prometheus-stack
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://prometheus-community.github.io/helm-charts
+      chart: kube-prometheus-stack
+      # Ghim version chart. Số dưới đây là VÍ DỤ, chưa kiểm chứng: chạy `helm search repo kube-prometheus-stack`
+      # và thay bằng bản mới nhất trước khi sync.
+      targetRevision: 80.4.1
+      helm:
+        valueFiles:
+          - $values/examples/demo-shop/gitops/platform/monitoring/values-kube-prometheus-stack.yaml
+    - repoURL: https://github.com/Nxv201/IaC-agent.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
