@@ -9,7 +9,7 @@ Terraform, CloudFormation và Kubernetes (EKS) với GitOps.
 Agent **chỉ sinh code, đề xuất và chạy plan / dry-run** (mức quyền L1). Mọi lệnh apply,
 deploy hay xóa đều được agent soạn sẵn trong `commands_for_human` để con người tự chạy.
 Chi tiết mức quyền L0 đến L4 và các Iron Laws nằm trong
-[`agents/_shared/preamble.md`](agents/_shared/preamble.md).
+[`skills/iac-preamble/SKILL.md`](skills/iac-preamble/SKILL.md).
 
 ## Agent
 
@@ -45,7 +45,11 @@ Chi tiết mức quyền L0 đến L4 và các Iron Laws nằm trong
 
 ## Workflows
 
-Kịch bản nhiều agent cho các việc lặp lại, nằm trong [`workflows/`](workflows/README.md): `infra-change`, `incident-response`, `drift-detection`, `cost-audit`, `security-review`, `new-service-onboarding`; nhóm SRE: `observability-setup`, `slo-definition`, `alert-tuning`, `postmortem`, `capacity-review`. Gọi bằng `iac-agent:workflow:<tên>`. Giải thích tiếng Việt: [docs/workflows/](docs/workflows/README.md).
+Kịch bản nhiều agent cho các việc lặp lại, viết dưới dạng **skill của Claude Code** tên `iac-<tên>` trong [`skills/`](workflows/README.md): `infra-change`, `incident-response`, `drift-detection`, `cost-audit`, `security-review`, `new-service-onboarding`; nhóm SRE: `observability-setup`, `slo-definition`, `alert-tuning`, `postmortem`, `capacity-review`; và **`multi-review`** để nhiều agent cùng đánh giá các phương án. Gọi bằng `/iac-<tên>` (ví dụ `/iac-infra-change dev: thêm SQS queue`) hoặc chỉ cần mô tả việc bằng lời, Claude tự chọn workflow phù hợp. Giải thích tiếng Việt: [docs/workflows/](docs/workflows/README.md).
+
+### Các agent phối hợp thế nào
+
+Phiên chính của Claude Code là **người điều phối**: chạy workflow, gọi từng agent như một subagent (các bước review độc lập chạy song song), tự kiểm tra cổng, cho các agent phản biện chéo khi bất đồng, rồi nhờ `platform-lead` tổng hợp thành quyết định có ma trận đánh đổi. Chi tiết và lý thuyết: [docs/concepts/multi-agent-collaboration.md](docs/concepts/multi-agent-collaboration.md).
 
 ## Skills
 
@@ -70,22 +74,18 @@ Người mới bắt đầu nên đọc [docs/](docs/README.md): khái niệm n�
 
 ## Cài đặt
 
-Sao chép agent vào thư mục Claude Code của bạn (toàn máy hoặc theo dự án):
+Sao chép agent và skill (gồm cả workflow và luật chung `iac-preamble`) vào thư mục Claude Code của bạn (toàn máy hoặc theo dự án):
 
 ```bash
 # Toàn máy
 mkdir -p ~/.claude/agents
 cp -r agents/* ~/.claude/agents/
-mkdir -p ~/.claude/workflows
-cp -r workflows/* ~/.claude/workflows/
 mkdir -p ~/.claude/skills
 cp -r skills/* ~/.claude/skills/
 
 # Hoặc theo dự án
 mkdir -p .claude/agents
 cp -r agents/* .claude/agents/
-mkdir -p .claude/workflows
-cp -r workflows/* .claude/workflows/
 mkdir -p .claude/skills
 cp -r skills/* .claude/skills/
 ```

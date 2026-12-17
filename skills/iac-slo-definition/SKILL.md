@@ -1,8 +1,10 @@
 ---
-name: slo-definition
+name: iac-slo-definition
 description: "Define SLIs, SLO targets and an error budget policy for one service, then generate burn-rate alerts, SLO dashboard and runbook as code. Proposes; the service owner agrees the targets."
-trigger: iac-agent:workflow:slo-definition
-version: 0.1.0
+trigger: /iac-slo-definition
+argument-hint: "[environment] [what to do]"
+type: workflow
+version: 0.2.0
 max_permission_level: L1
 agents_used: [platform-lead, sre-engineer, k8s-platform-engineer, developer-platform-engineer, change-gatekeeper]
 skills_used: [slo-engineering, prometheus-promql, alertmanager-alerting, grafana-dashboards, runbooks-oncall-postmortem]
@@ -13,6 +15,13 @@ outputs: [slo_document, error_budget_policy, recording_rules, burn_rate_alerts, 
 ---
 
 # SLO Definition Workflow
+
+> **How to run.** You (the main Claude Code session) are the orchestrator. Follow the
+> `iac-orchestration` skill (`${CLAUDE_SKILL_DIR}/../iac-orchestration/SKILL.md`): post the stage plan,
+> run each stage by calling the named subagents with the Agent tool (independent ones in parallel),
+> check every gate yourself, keep the state snapshot, and stop at human gates. Never run commands above L1.
+>
+> Request: $ARGUMENTS
 
 ```text
 UNDERSTAND → CHECK TELEMETRY → PROPOSE SLIs/SLOs → OWNER AGREES → GENERATE AS CODE → TEST → REVIEW → HANDOVER

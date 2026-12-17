@@ -20,6 +20,14 @@ Tách như vậy có ba lợi ích:
 Skill **không bao giờ nâng quyền** của agent. Một skill có thể nhắc tới `terraform apply` để giải
 thích, nhưng agent vẫn chỉ chạy plan (L1) và đưa lệnh apply vào `commands_for_human`.
 
+## Ba loại skill trong repo
+
+| Loại | Ví dụ | Ai dùng | Gọi thế nào |
+|------|-------|---------|-------------|
+| Luật chung | `iac-preamble` | Mọi agent (nạp sẵn qua `skills:`) | Không gọi trực tiếp |
+| Workflow và điều phối | `iac-infra-change`, `iac-multi-review`, `iac-orchestration` | Phiên chính của Claude Code | `/iac-<tên>` hoặc nói bằng lời |
+| Kiến thức nền tảng | `terraform-aws`, `slo-engineering`… | Agent chuyên môn | Agent tự đọc khi cần |
+
 ## Cấu trúc một skill
 
 ```

@@ -52,8 +52,8 @@ Kết quả:
 ```text
 Đã tạo .claude/settings.json từ templates/settings.json
 Agent:    15 file
-Workflow: 12 file
-Skill:    13 thư mục
+Workflow: 12 skill (/iac-...)
+Skill:    27 thư mục (gồm workflow, luật chung và kiến thức)
 Xong. Chạy 'claude' trong thư mục examples/demo-shop.
 ```
 
@@ -102,7 +102,7 @@ cd ~/code/IaC-agent/examples/demo-shop
 claude
 ```
 
-Trong Claude Code, gõ `/agents` để thấy 15 agent `iac-agent`. Sau đó gõ:
+Trong Claude Code, gõ `/agents` để thấy 15 agent, và gõ `/iac` để thấy các workflow (`/iac-infra-change`, `/iac-multi-review`...). Sau đó gõ:
 
 ```text
 Dùng agent platform-lead. Môi trường: dev.
@@ -141,7 +141,7 @@ commands_for_human: (chưa có)
 
 - **platform-lead không viết code.** Nó là điểm vào: phân loại yêu cầu, chọn agent/workflow, gom kết quả. Khi chưa biết gọi ai, cứ bắt đầu bằng nó.
 - **"Đổi topology" kích hoạt bước thiết kế.** VPC, cluster, database mới là những thứ khó đảo ngược, nên workflow `infra-change` bắt buộc có ADR trước khi viết code.
-- **Mọi agent trả về cùng một khung** (`status`, `blast_radius`, `rollback_plan`, `cost_delta`, `commands_for_human`), định nghĩa trong [`agents/_shared/preamble.md`](../../../agents/_shared/preamble.md). Học đọc khung này một lần là đọc được mọi agent.
+- **Mọi agent trả về cùng một khung** (`status`, `blast_radius`, `rollback_plan`, `cost_delta`, `commands_for_human`), định nghĩa trong [`skills/iac-preamble/SKILL.md`](../../../skills/iac-preamble/SKILL.md). Học đọc khung này một lần là đọc được mọi agent.
 - **`NEEDS_CONTEXT` không phải lỗi.** Agent dừng để hỏi thay vì đoán (Iron Law 5: không đoán trạng thái hạ tầng).
 
 Tiếp theo: [Bước 2: Hạ tầng AWS bằng Terraform](02-infra-change-terraform.md).

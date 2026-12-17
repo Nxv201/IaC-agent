@@ -12,7 +12,7 @@ Giải thích chi tiết workflow: [docs/workflows/infra-change.md](../../../doc
 ## Gõ gì
 
 ```text
-Chạy workflow infra-change. Môi trường: dev. Region: ap-southeast-1.
+/iac-infra-change Môi trường: dev. Region: ap-southeast-1.
 Tạo hạ tầng cho demo-shop:
 - VPC 10.20.0.0/16 trên 3 AZ, tách subnet public / app / db, DB không ra Internet.
 - EKS 1.34, 1 node group 2-4 node t3.medium trong subnet app, API server không public.
@@ -21,6 +21,11 @@ Tạo hạ tầng cho demo-shop:
 Code đặt ở infra/terraform (modules/ và live/dev/). Owner: team-shop, CostCenter: demo.
 Chưa có tài khoản AWS: hãy làm sao để plan chạy được ở chế độ offline và ghi rõ giới hạn.
 ```
+
+Bạn chỉ gõ **một lần**. Phiên chính của Claude Code đọc skill `iac-infra-change`, rồi tự gọi lần lượt
+platform-lead, cloud-architect, iac-engineer, sau đó cloud-security-engineer và finops-analyst **song song**,
+cuối cùng change-gatekeeper. Nó chỉ dừng hỏi bạn khi thiếu thông tin hoặc ở cổng cần người duyệt.
+Không nhớ lệnh thì gõ bằng lời ("Tạo hạ tầng cho demo-shop ở dev: VPC…"), Claude tự chọn workflow.
 
 ## Agent trả về từng giai đoạn (mẫu, rút gọn)
 

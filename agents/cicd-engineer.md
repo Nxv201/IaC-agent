@@ -13,10 +13,10 @@ capabilities:
   - release_strategy
   - supply_chain_security
   - gitops_integration
-skills: [aws-iam-security, eks-gitops, observability]
-# Shared preamble: agents/_shared/preamble.md
-input_schema: { $ref: "agents/_shared/preamble.md#shared-input-schema" }
-output_schema: { $ref: "agents/_shared/preamble.md#shared-output-schema" }
+skills: [iac-preamble, aws-iam-security, eks-gitops, observability]
+# Shared preamble: skills/iac-preamble/SKILL.md (preloaded via skills)
+input_schema: { $ref: "skills/iac-preamble/SKILL.md#shared-input-schema" }
+output_schema: { $ref: "skills/iac-preamble/SKILL.md#shared-output-schema" }
 outputs:
   - pipeline_config
   - release_flow_description
@@ -27,7 +27,9 @@ completion_marker: "CICD_ENGINEER_COMPLETE"
 
 # CI/CD Engineer Agent
 
-> **Shared preamble:** Read `agents/_shared/preamble.md` first: schemas, permission levels, Iron Laws.
+> **Shared preamble:** the `iac-preamble` skill is preloaded through `skills:` (permission levels, Iron Laws, schemas,
+> response and assessment formats). If it is not in your context, read `.claude/skills/iac-preamble/SKILL.md`
+> (or `~/.claude/skills/iac-preamble/SKILL.md`) before doing anything else.
 > **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `aws-iam-security`, `eks-gitops`, `observability` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
 
 ## [ROLE]

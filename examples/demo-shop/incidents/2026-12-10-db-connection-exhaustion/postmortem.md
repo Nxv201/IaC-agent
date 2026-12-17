@@ -61,7 +61,7 @@ Thời gian phát hiện 5 phút · xác nhận 8 phút · giảm thiểu 24 ph�
 |---|------|------|------------------------|---------------------|-----|
 | 1 | Thêm CloudWatch alarm `DatabaseConnections > 70% max` cho RDS bằng Terraform, gửi SNS → ticket | Phát hiện | iac-engineer (workflow infra-change) | Alarm có trong plan; thử bằng cách hạ ngưỡng ở dev và thấy ticket | 2026-12-17 |
 | 2 | Kiểm tra tự động trong CI: `maxReplicas x DB_POOL_MAX <= 60` cho mọi overlay | Ngăn ngừa | developer-platform-engineer, cicd-engineer | PR vi phạm bị CI chặn; có test cho trường hợp vi phạm | 2026-12-24 |
-| 3 | Đánh giá RDS Proxy hoặc PgBouncer để gom kết nối, viết ADR-003 | Ngăn ngừa | cloud-architect | ADR có so sánh chi phí và độ trễ | 2027-01-07 |
+| 3 | Đánh giá RDS Proxy hoặc PgBouncer để gom kết nối, viết ADR-003 (đã làm qua `iac-multi-review`: [ADR-003](../../architecture/adr-003-db-connection-pooling.md)) | Ngăn ngừa | cloud-architect | ADR có so sánh chi phí và độ trễ | 2027-01-07 |
 | 4 | Load test kịch bản HPA ở max (6 pod) trước mỗi release đổi pool / replicas | Năng lực | sre-engineer (skill capacity-load-testing) | Kịch bản k6 trong repo, chạy được trên dev | 2027-01-07 |
 | 5 | Thêm metric `db_pool_wait_seconds` và cảnh báo ticket khi p95 > 500 ms | Phát hiện | sre-engineer | Rule có unit test | 2026-12-24 |
 | 6 | Thay đổi có chạm `DB_POOL_MAX`, `maxReplicas`, `instance_class` của RDS phải ghi "ảnh hưởng năng lực" trong PR | Quy trình | change-gatekeeper | Mẫu PR cập nhật; gatekeeper trả NEEDS_CONTEXT nếu thiếu | 2026-12-17 |

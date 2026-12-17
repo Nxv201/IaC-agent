@@ -1,8 +1,10 @@
 ---
-name: security-review
+name: iac-security-review
 description: "Periodic security posture review of an AWS environment and its clusters: identity, network exposure, data protection, logging and detection, vulnerabilities, Kubernetes, with a ranked remediation backlog. Read-only."
-trigger: iac-agent:workflow:security-review
-version: 0.1.0
+trigger: /iac-security-review
+argument-hint: "[environment] [what to do]"
+type: workflow
+version: 0.2.0
 max_permission_level: L0
 agents_used: [platform-lead, cloud-security-engineer, secops-engineer, cloud-governance-engineer, cloud-ops-engineer, k8s-platform-engineer]
 inputs:
@@ -12,6 +14,13 @@ outputs: [findings_report, remediation_backlog, detection_gaps]
 ---
 
 # Security Review Workflow
+
+> **How to run.** You (the main Claude Code session) are the orchestrator. Follow the
+> `iac-orchestration` skill (`${CLAUDE_SKILL_DIR}/../iac-orchestration/SKILL.md`): post the stage plan,
+> run each stage by calling the named subagents with the Agent tool (independent ones in parallel),
+> check every gate yourself, keep the state snapshot, and stop at human gates. Never run commands above L1.
+>
+> Request: $ARGUMENTS
 
 ```text
 SCOPE → POSTURE (config) ∥ THREATS (runtime) ∥ VULNERABILITIES → COMPLIANCE → CONSOLIDATE → ROUTE

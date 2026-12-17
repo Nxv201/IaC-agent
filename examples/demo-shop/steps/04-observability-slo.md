@@ -12,7 +12,7 @@ Khái niệm nền: [Prometheus và Grafana](../../../docs/concepts/prometheus-g
 ### Gõ gì
 
 ```text
-Chạy workflow observability-setup. Môi trường: dev. Phạm vi: cluster demo-shop-dev.
+/iac-observability-setup Môi trường: dev. Phạm vi: cluster demo-shop-dev.
 Dùng Prometheus + Grafana tự chạy trên EKS, cài bằng Argo CD. Cần đủ dữ liệu cho SLO 30 ngày.
 Cảnh báo gửi Slack: page vào #shop-oncall, ticket vào #shop-alerts. Chưa có PagerDuty.
 Webhook và mật khẩu Grafana phải nằm trong Secrets Manager.
@@ -58,7 +58,7 @@ Bước tiếp: chạy slo-definition cho demo-shop.
 ### Gõ gì
 
 ```text
-Chạy workflow slo-definition cho service demo-shop. Owner: team-shop.
+/iac-slo-definition Cho service demo-shop. Owner: team-shop.
 Hành trình quan trọng: xem sản phẩm (GET /products) và đặt hàng (POST /orders).
 Metric có sẵn: http_requests_total{route,method,code} và histogram http_request_duration_seconds.
 Cửa sổ 30 ngày.

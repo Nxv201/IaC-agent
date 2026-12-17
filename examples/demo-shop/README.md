@@ -58,6 +58,8 @@ Manifest (gitops/)  → kustomize + diff (agent) → merge PR (bạn)         �
 
 ## Các bước
 
+Mỗi workflow gọi bằng `/iac-<tên>` (ví dụ `/iac-infra-change`) hoặc mô tả bằng lời; Claude Code điều phối các agent như subagent.
+
 | Bước | Bạn làm | Agent / workflow | File sinh ra |
 |------|---------|------------------|--------------|
 | [1. Cài đặt và gọi agent đầu tiên](steps/01-cai-dat-va-goi-agent.md) | Cài Claude Code trên Windows (WSL), cài agent vào demo | `platform-lead` | `.claude/` (không commit) |
@@ -65,6 +67,7 @@ Manifest (gitops/)  → kustomize + diff (agent) → merge PR (bạn)         �
 | [3. Đưa service lên Kubernetes bằng GitOps](steps/03-new-service-onboarding.md) | Mô tả service | workflow `new-service-onboarding` | [`gitops/apps/demo-shop/`](gitops/apps/demo-shop/), [`gitops/argocd/`](gitops/argocd/) |
 | [4. Giám sát và SLO](steps/04-observability-slo.md) | Chọn Prometheus + Grafana, đặt mục tiêu SLO | workflow `observability-setup`, `slo-definition` | [`gitops/platform/monitoring/`](gitops/platform/monitoring/), [`observability/`](observability/) |
 | [5. Sự cố và postmortem](steps/05-su-co-va-postmortem.md) | Giả lập: 5xx tăng sau khi deploy | workflow `incident-response`, `postmortem` | [`incidents/`](incidents/) |
+| [6. Nhiều agent cùng đánh giá](steps/06-danh-gia-da-chieu.md) | Chọn cách gom kết nối DB với ngân sách và đội cụ thể | workflow `multi-review` (6 agent, phản biện chéo) | [ADR-003](architecture/adr-003-db-connection-pooling.md) |
 
 Mỗi bước đọc độc lập được, nhưng nên đi theo thứ tự vì bước sau dùng kết quả của bước trước.
 
@@ -73,7 +76,7 @@ Mỗi bước đọc độc lập được, nhưng nên đi theo thứ tự vì 
 ```text
 examples/demo-shop/
 ├── app/                      # Ứng dụng: FastAPI + Postgres, metric Prometheus, Dockerfile
-├── architecture/             # ADR: quyết định kiến trúc và lý do
+├── architecture/             # ADR: quyết định kiến trúc và lý do (ADR-003 từ đánh giá đa chiều)
 ├── infra/terraform/
 │   ├── modules/              # network (VPC 3 tầng), eks, rds
 │   └── live/dev/             # Gốc Terraform cho môi trường dev (plan offline được)

@@ -1,8 +1,10 @@
 ---
-name: new-service-onboarding
+name: iac-new-service-onboarding
 description: "Take a new service from idea to production-ready: requirements, design, scaffold from the golden path, infrastructure, cluster objects, pipeline, SLOs and alerts, security and cost review, readiness review, then promotion through dev, staging and prod by a human."
-trigger: iac-agent:workflow:new-service-onboarding
-version: 0.1.0
+trigger: /iac-new-service-onboarding
+argument-hint: "[environment] [what to do]"
+type: workflow
+version: 0.2.0
 max_permission_level: L1
 agents_used: [platform-lead, cloud-architect, developer-platform-engineer, iac-engineer, k8s-platform-engineer, cicd-engineer, sre-engineer, cloud-security-engineer, finops-analyst, change-gatekeeper]
 inputs:
@@ -12,6 +14,13 @@ outputs: [design, repository_scaffold, infra_changes, manifests, pipeline, slo_a
 ---
 
 # New Service Onboarding Workflow
+
+> **How to run.** You (the main Claude Code session) are the orchestrator. Follow the
+> `iac-orchestration` skill (`${CLAUDE_SKILL_DIR}/../iac-orchestration/SKILL.md`): post the stage plan,
+> run each stage by calling the named subagents with the Agent tool (independent ones in parallel),
+> check every gate yourself, keep the state snapshot, and stop at human gates. Never run commands above L1.
+>
+> Request: $ARGUMENTS
 
 ```text
 REQUIREMENTS → DESIGN → SCAFFOLD → INFRA → CLUSTER → PIPELINE → RELIABILITY → REVIEW → READINESS → PROMOTE
@@ -68,6 +77,10 @@ REQUIREMENTS → DESIGN → SCAFFOLD → INFRA → CLUSTER → PIPELINE → RELI
 
 - cloud-security-engineer: IAM, exposure, data protection, RBAC, pipeline permissions.
 - finops-analyst: monthly cost estimate per environment.
+- sre-engineer: reliability of the design against the target SLO.
+
+Parallel Agent calls with the same brief; cross-examine where they disagree (`iac-orchestration` section 5).
+Design choices with real alternatives in Stage 2 (runtime, data store, exposure) go through `iac-multi-review`.
 
 **Gate:** no security BLOCK; cost estimate acknowledged by the user.
 

@@ -1,8 +1,10 @@
 ---
-name: postmortem
+name: iac-postmortem
 description: "Blameless postmortem after an incident: build a sourced timeline, quantify impact and error budget spent, analyse contributing factors, write specific action items with owners, and route them to agents as tickets. Runs after incident-response or on its own."
-trigger: iac-agent:workflow:postmortem
-version: 0.1.0
+trigger: /iac-postmortem
+argument-hint: "[environment] [what to do]"
+type: workflow
+version: 0.2.0
 max_permission_level: L0
 agents_used: [platform-lead, incident-commander, sre-engineer, secops-engineer, change-gatekeeper]
 skills_used: [runbooks-oncall-postmortem, slo-engineering, prometheus-promql]
@@ -13,6 +15,13 @@ outputs: [postmortem_document, action_items, runbook_updates, alert_changes]
 ---
 
 # Postmortem Workflow
+
+> **How to run.** You (the main Claude Code session) are the orchestrator. Follow the
+> `iac-orchestration` skill (`${CLAUDE_SKILL_DIR}/../iac-orchestration/SKILL.md`): post the stage plan,
+> run each stage by calling the named subagents with the Agent tool (independent ones in parallel),
+> check every gate yourself, keep the state snapshot, and stop at human gates. Never run commands above L1.
+>
+> Request: $ARGUMENTS
 
 ```text
 GATHER → TIMELINE → IMPACT → ANALYSE → ACTION ITEMS → REVIEW → TRACK

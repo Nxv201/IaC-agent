@@ -45,6 +45,7 @@ agent áp dụng nó.
 | 16 | [Giám sát với Prometheus và Grafana](concepts/prometheus-grafana.md) | Metric, PromQL, Alertmanager, dashboard | sre-engineer |
 | 17 | [Thiết kế cảnh báo và on-call](concepts/alerting-oncall.md) | Cảnh báo đáng tin, trực ca bền vững, postmortem | sre-engineer, incident-commander |
 | 18 | [Hoạch định năng lực và load test](concepts/capacity-planning.md) | Chịu được cao điểm, cái gì hết trước | sre-engineer |
+| 19 | [Các agent phối hợp thế nào](concepts/multi-agent-collaboration.md) | Điều phối, đánh giá đa chiều, phản biện chéo | platform-lead, tất cả |
 
 ## Quy ước
 

@@ -1,7 +1,16 @@
+---
+name: iac-preamble
+description: "Shared rules for every iac-agent subagent: L0-L4 permission levels, Iron Laws, environment detection, input/output schemas, response, handoff and assessment formats. Preloaded by each agent; read it before acting on infrastructure."
+user-invocable: false
+version: 0.2.0
+---
+
 # IaC Agent Shared Preamble
 
-Every agent in `agents/` reads this file before acting. It defines the shared
-schemas, permission levels, Iron Laws, and response format.
+Every iac-agent subagent has this skill preloaded (through `skills:` in its
+frontmatter) and follows it. It defines the shared schemas, permission levels,
+Iron Laws, response format and the assessment format used in multi-perspective
+reviews.
 
 ---
 
@@ -131,3 +140,32 @@ Not enforced as gates (no mandatory compliance framework yet):
 
 Always Be Coaching: every decision names its trade-off (cost, reliability,
 complexity, security) and one alternative that was not chosen.
+
+---
+
+## Assessment format (multi-perspective reviews)
+
+When asked to assess options or a proposal as one member of a review panel, judge **only your
+own dimension**, independently, and return:
+
+```yaml
+assessment:
+  agent: <your name>
+  dimension: <security | cost | reliability | operability | delivery | architecture | compliance>
+  verdict: <PASS | PASS_WITH_CONDITIONS | BLOCK>   # BLOCK only for agents that hold a veto, with evidence
+  options:
+    - option: <id>
+      score: <1-5>            # 5 = best on this dimension under the stated constraints
+      evidence: <what you read or computed: plan lines, prices, docs, metrics>
+      risks:
+        - { risk: <text>, likelihood: <low|medium|high>, impact: <low|medium|high> }
+      conditions: [<what must be true for this option to be acceptable>]
+  preferred_option: <id>
+  confidence: <low | medium | high>
+  assumptions: [<what you assumed because it was unknown>]
+  questions_for_other_agents: [<"finops: does X include data transfer?">]
+```
+
+Rules: score against the stated constraints, not in the abstract; no score without evidence;
+say "unknown" rather than guess (Iron Law 5); in a cross-examination round, keep or revise your
+position explicitly and say what evidence changed your mind.

@@ -1,35 +1,26 @@
-# Workflows
+# Workflows (moved)
 
-A workflow is a fixed, multi-agent playbook for a recurring job. `platform-lead`
-runs it stage by stage: each stage names the agent, what it receives, what it
-must return, and a gate that must pass before the next stage.
+Workflows are now **Claude Code skills** in [`skills/`](../skills/), named `iac-<workflow>`, so they can be
+invoked with a slash command (`/iac-infra-change dev: add an SQS queue`) or picked by Claude when you
+describe the job in plain words. The main session orchestrates them and calls the agents as subagents;
+see [`skills/iac-orchestration/SKILL.md`](../skills/iac-orchestration/SKILL.md).
 
-Shared rules for every workflow:
+| Workflow skill | Use when |
+|----------------|----------|
+| [iac-infra-change](../skills/iac-infra-change/SKILL.md) | Any change to AWS resources or Kubernetes objects |
+| [iac-incident-response](../skills/iac-incident-response/SKILL.md) | An alert fires or users report an outage |
+| [iac-drift-detection](../skills/iac-drift-detection/SKILL.md) | Check that reality matches code |
+| [iac-cost-audit](../skills/iac-cost-audit/SKILL.md) | Monthly cost review |
+| [iac-security-review](../skills/iac-security-review/SKILL.md) | Periodic security posture review |
+| [iac-new-service-onboarding](../skills/iac-new-service-onboarding/SKILL.md) | Bringing a new service to production |
+| [iac-observability-setup](../skills/iac-observability-setup/SKILL.md) | Prometheus, Alertmanager, Grafana |
+| [iac-slo-definition](../skills/iac-slo-definition/SKILL.md) | SLOs, burn-rate alerts, SLO dashboard for one service |
+| [iac-alert-tuning](../skills/iac-alert-tuning/SKILL.md) | Too many pages, or every 2-4 weeks |
+| [iac-postmortem](../skills/iac-postmortem/SKILL.md) | After a significant incident |
+| [iac-capacity-review](../skills/iac-capacity-review/SKILL.md) | Quarterly, or before a traffic event |
+| [iac-multi-review](../skills/iac-multi-review/SKILL.md) | Choosing between options: parallel specialist assessment, cross-examination, trade-off matrix, ADR |
 
-- Read `agents/_shared/preamble.md`. All agents are capped at **L1**: nothing is
-  applied, deployed, deleted or contained by an agent. Commands above L1 are
-  collected in `commands_for_human`.
-- A failed gate stops the workflow. Report the stage, the failed check and the
-  agent that owns the fix. Do not skip stages.
-- Keep a state snapshot after each stage so the workflow can resume.
+Shared rules: [`skills/iac-preamble/SKILL.md`](../skills/iac-preamble/SKILL.md). All agents are capped at **L1**.
 
-| Workflow | Trigger | Use when |
-|----------|---------|----------|
-| [infra-change](infra-change.md) | `iac-agent:workflow:infra-change` | Any change to AWS resources or Kubernetes objects |
-| [incident-response](incident-response.md) | `iac-agent:workflow:incident-response` | An alert fires or users report an outage |
-| [drift-detection](drift-detection.md) | `iac-agent:workflow:drift-detection` | Scheduled or ad-hoc check that reality matches code |
-| [cost-audit](cost-audit.md) | `iac-agent:workflow:cost-audit` | Monthly cost review |
-| [security-review](security-review.md) | `iac-agent:workflow:security-review` | Periodic security posture review |
-| [new-service-onboarding](new-service-onboarding.md) | `iac-agent:workflow:new-service-onboarding` | Bringing a new service to production |
-
-### SRE workflows
-
-| Workflow | Trigger | Use when |
-|----------|---------|----------|
-| [observability-setup](observability-setup.md) | `iac-agent:workflow:observability-setup` | Setting up Prometheus, Alertmanager and Grafana (self-hosted or AMP/AMG) |
-| [slo-definition](slo-definition.md) | `iac-agent:workflow:slo-definition` | Defining SLOs, burn-rate alerts and SLO dashboard for one service |
-| [alert-tuning](alert-tuning.md) | `iac-agent:workflow:alert-tuning` | Too many pages, or every 2–4 weeks |
-| [postmortem](postmortem.md) | `iac-agent:workflow:postmortem` | After a significant incident |
-| [capacity-review](capacity-review.md) | `iac-agent:workflow:capacity-review` | Quarterly, or before a known traffic event |
-
-Vietnamese explanations of each workflow: [`docs/workflows/`](../docs/workflows/README.md).
+Vietnamese explanations: [`docs/workflows/`](../docs/workflows/README.md), and how agents collaborate:
+[`docs/concepts/multi-agent-collaboration.md`](../docs/concepts/multi-agent-collaboration.md).

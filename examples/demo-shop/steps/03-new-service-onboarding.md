@@ -13,7 +13,7 @@ Khái niệm GitOps: [docs/concepts/gitops.md](../../../docs/concepts/gitops.md)
 ## Gõ gì
 
 ```text
-Chạy workflow new-service-onboarding cho service demo-shop. Môi trường: dev.
+/iac-new-service-onboarding Cho service demo-shop. Môi trường: dev.
 - Code ở app/ (FastAPI, cổng 8080, /healthz, /readyz, /metrics). Image ở ECR demo-shop/api.
 - Owner: team-shop. Dữ liệu: đơn hàng, mức nội bộ (không có thẻ thanh toán).
 - Tải: dưới 50 request/giây, p99 mong muốn dưới 300 ms.

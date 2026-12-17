@@ -1,8 +1,10 @@
 ---
-name: observability-setup
+name: iac-observability-setup
 description: "Design and write, as code, the Prometheus + Alertmanager + Grafana stack (self-hosted on EKS or AMP/AMG) for a cluster or account: choose the option, scrape config, retention, baseline alerts and dashboards. Produces PRs and plans only; installation is done by GitOps or a human."
-trigger: iac-agent:workflow:observability-setup
-version: 0.1.0
+trigger: /iac-observability-setup
+argument-hint: "[environment] [what to do]"
+type: workflow
+version: 0.2.0
 max_permission_level: L1
 agents_used: [platform-lead, cloud-architect, sre-engineer, k8s-platform-engineer, iac-engineer, cloud-security-engineer, finops-analyst, change-gatekeeper]
 skills_used: [prometheus-promql, alertmanager-alerting, grafana-dashboards, observability, eks-gitops, terraform-aws]
@@ -13,6 +15,13 @@ outputs: [design_decision, gitops_manifests, iac_plan, baseline_alerts, baseline
 ---
 
 # Observability Setup Workflow
+
+> **How to run.** You (the main Claude Code session) are the orchestrator. Follow the
+> `iac-orchestration` skill (`${CLAUDE_SKILL_DIR}/../iac-orchestration/SKILL.md`): post the stage plan,
+> run each stage by calling the named subagents with the Agent tool (independent ones in parallel),
+> check every gate yourself, keep the state snapshot, and stop at human gates. Never run commands above L1.
+>
+> Request: $ARGUMENTS
 
 ```text
 REQUIREMENTS → DESIGN → WRITE (in-cluster ∥ AWS) → BASELINE ALERTS+DASHBOARDS → SECURITY+COST → GATE → HANDOVER
