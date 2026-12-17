@@ -144,4 +144,25 @@ commands_for_human: (chưa có)
 - **Mọi agent trả về cùng một khung** (`status`, `blast_radius`, `rollback_plan`, `cost_delta`, `commands_for_human`), định nghĩa trong [`skills/iac-preamble/SKILL.md`](../../../skills/iac-preamble/SKILL.md). Học đọc khung này một lần là đọc được mọi agent.
 - **`NEEDS_CONTEXT` không phải lỗi.** Agent dừng để hỏi thay vì đoán (Iron Law 5: không đoán trạng thái hạ tầng).
 
+## 5. Tùy chọn: làm demo bằng GitHub Copilot
+
+Mọi bước của demo làm được bằng GitHub Copilot thay cho Claude Code. Prompt giữ nguyên, chỉ khác cách cài và gọi.
+
+```bash
+cd ~/code/IaC-agent/examples/demo-shop
+bash scripts/setup-copilot.sh      # cài vào examples/demo-shop/.github/ (không commit, không đụng .claude/)
+code .                             # mở RIÊNG thư mục demo-shop trong VS Code
+```
+
+Trong VS Code: chọn *Trust* thư mục, mở Copilot Chat ở chế độ **Agent**, chọn agent `platform-lead` trong ô chọn
+agent rồi dán prompt ở mục 4. Workflow gọi bằng `/iac-infra-change ...` như bản Claude Code.
+
+> **Copilot CLI và cloud agent** đọc `.github/` ở **gốc git repo**, mà demo-shop nằm trong repo IaC-agent. Muốn dùng
+> hai cách này, chép demo-shop ra một repo riêng (`cp -r examples/demo-shop ~/code/demo-shop && cd ~/code/demo-shop && git init`),
+> rồi chạy `bash ~/code/IaC-agent/scripts/install-copilot.sh .` trong đó.
+
+Hook `iac-guard` chặn `terraform apply`, `kubectl apply`, `helm upgrade`… giống `.claude/settings.json`, nhưng Copilot
+không có danh sách lệnh được tự cho phép: nó sẽ hỏi bạn trước khi chạy `terraform plan`. Chi tiết và giới hạn:
+[docs/copilot.md](../../../docs/copilot.md).
+
 Tiếp theo: [Bước 2: Hạ tầng AWS bằng Terraform](02-infra-change-terraform.md).

@@ -8,6 +8,7 @@ agent áp dụng nó.
 
 1. [Bắt đầu nhanh](getting-started.md): cài agent, gọi agent đầu tiên, các ví dụ thường dùng.
 2. [Tổng quan các agent](agents-overview.md): ai làm gì, ai bàn giao cho ai, nên gọi agent nào.
+3. [Dùng với GitHub Copilot](copilot.md): cài và gọi agent trong VS Code, Copilot CLI và Copilot cloud agent; lớp bảo vệ khác gì Claude Code.
 
 ## Học qua demo
 

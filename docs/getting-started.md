@@ -1,5 +1,7 @@
 # Bắt đầu nhanh
 
+> Trang này dành cho Claude Code. Dùng GitHub Copilot? Xem [Dùng với GitHub Copilot](copilot.md).
+
 ## 1. Cài agent
 
 Agent là các file Markdown. Claude Code đọc chúng từ thư mục `agents`:

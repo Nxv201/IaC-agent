@@ -2,3 +2,6 @@
 .claude/
 observability/tests/.generated/
 infra/terraform/live/dev/dev.tfplan
+
+# Bản Copilot được cài bằng scripts/setup-copilot.sh, không commit bản sao.
+.github/
