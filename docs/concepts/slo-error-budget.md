@@ -50,5 +50,7 @@ lúc 3 giờ sáng không nên phải nghĩ từ đầu.
 ## Agent áp dụng thế nào
 
 `sre-engineer` đề xuất SLI và SLO, viết cảnh báo burn rate dạng code (CloudWatch alarm hoặc
-PrometheusRule, vì chưa chọn công cụ), viết runbook, và chấm điểm production readiness. Kết
+PrometheusRule; Prometheus và Grafana là lựa chọn ưu tiên), viết runbook, và chấm điểm production readiness. Kết
 quả SLO cũng được `cicd-engineer` dùng làm tiêu chí canary.
+
+Đi sâu hơn: skill `slo-engineering` (bảng burn rate đầy đủ, chính sách error budget, sinh rule bằng Sloth/Pyrra) và workflow [slo-definition](../workflows/slo-definition.md).

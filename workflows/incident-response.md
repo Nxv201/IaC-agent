@@ -67,6 +67,8 @@ Communication runs alongside every stage: `incident-commander` drafts a status u
 
 ## Stage 6: POSTMORTEM
 
+For SEV1/SEV2 hand over to the **postmortem** workflow for the full process; the bullets below are the minimum.
+
 **Agent:** incident-commander
 
 - Blameless postmortem draft: summary, impact (users, duration, error budget used), timeline, root cause, contributing factors, what went well / badly, action items.

@@ -11,11 +11,11 @@ agent áp dụng nó.
 
 ## Workflows
 
-[Sáu kịch bản nhiều agent](workflows/README.md) cho các việc lặp lại: thay đổi hạ tầng, xử lý sự cố, phát hiện drift, kiểm toán chi phí, rà soát bảo mật, đưa service mới lên production. Mỗi bài giải thích lý do của từng bước.
+[Các kịch bản nhiều agent](workflows/README.md) cho các việc lặp lại: thay đổi hạ tầng, xử lý sự cố, phát hiện drift, kiểm toán chi phí, rà soát bảo mật, đưa service mới lên production, và nhóm SRE: dựng giám sát, định nghĩa SLO, giảm cảnh báo ồn, postmortem, rà soát năng lực. Mỗi bài giải thích lý do của từng bước.
 
 ## Skills
 
-[Skills](skills/README.md) là các gói kiến thức theo nền tảng (Terraform, CloudFormation, EKS, IAM, mạng, observability, chi phí). Agent đọc skill khi cần thay vì mang mọi kiến thức trong prompt. Trang này giải thích skill là gì, cách cài và cách gọi.
+[Skills](skills/README.md) là các gói kiến thức theo nền tảng (Terraform, CloudFormation, EKS, IAM, mạng, observability, chi phí, và nhóm SRE: Prometheus, Alertmanager, Grafana, SLO, runbook, năng lực). Agent đọc skill khi cần thay vì mang mọi kiến thức trong prompt. Trang này giải thích skill là gì, cách cài và cách gọi.
 
 ## Khái niệm nền
 
@@ -38,6 +38,9 @@ agent áp dụng nó.
 | 13 | [Nền tảng cho developer (IDP) và golden path](concepts/internal-developer-platform.md) | Giúp dev tự phục vụ mà vẫn đúng chuẩn | developer-platform-engineer |
 | 14 | [Quản lý máy ảo: AMI, vá lỗi, cấu hình](concepts/vm-fleet-management.md) | Khi còn chạy EC2 | cloud-ops-engineer |
 | 15 | [MLOps: hạ tầng cho machine learning](concepts/mlops-infrastructure.md) | GPU, huấn luyện, serving | mlops-engineer |
+| 16 | [Giám sát với Prometheus và Grafana](concepts/prometheus-grafana.md) | Metric, PromQL, Alertmanager, dashboard | sre-engineer |
+| 17 | [Thiết kế cảnh báo và on-call](concepts/alerting-oncall.md) | Cảnh báo đáng tin, trực ca bền vững, postmortem | sre-engineer, incident-commander |
+| 18 | [Hoạch định năng lực và load test](concepts/capacity-planning.md) | Chịu được cao điểm, cái gì hết trước | sre-engineer |
 
 ## Quy ước
 

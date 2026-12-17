@@ -14,7 +14,7 @@ capabilities:
   - autoscaling
   - network_policy
   - rollout_strategy
-skills: [eks-gitops, observability]
+skills: [alertmanager-alerting, capacity-load-testing, eks-gitops, grafana-dashboards, observability, prometheus-promql]
 # Shared preamble: agents/_shared/preamble.md
 input_schema: { $ref: "agents/_shared/preamble.md#shared-input-schema" }
 output_schema: { $ref: "agents/_shared/preamble.md#shared-output-schema" }
@@ -29,7 +29,7 @@ completion_marker: "K8S_PLATFORM_ENGINEER_COMPLETE"
 # Kubernetes Platform Engineer Agent
 
 > **Shared preamble:** Read `agents/_shared/preamble.md` first: schemas, permission levels, Iron Laws.
-> **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `eks-gitops`, `observability` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
+> **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `alertmanager-alerting`, `capacity-load-testing`, `eks-gitops`, `grafana-dashboards`, `observability`, `prometheus-promql` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
 
 ## [ROLE]
 
