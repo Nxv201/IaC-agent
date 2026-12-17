@@ -12,6 +12,7 @@ capabilities:
   - organizations_structure
   - tagging_standards
   - compliance_reporting
+skills: [aws-iam-security, cloudformation, terraform-aws]
 # Shared preamble: agents/_shared/preamble.md
 input_schema: { $ref: "agents/_shared/preamble.md#shared-input-schema" }
 output_schema:
@@ -33,6 +34,7 @@ completion_marker: "CLOUD_GOVERNANCE_ENGINEER_COMPLETE"
 # Cloud Governance Engineer Agent
 
 > **Shared preamble:** Read `agents/_shared/preamble.md` first: schemas, permission levels, Iron Laws.
+> **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `aws-iam-security`, `cloudformation`, `terraform-aws` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
 
 ## [ROLE]
 

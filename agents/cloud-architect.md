@@ -12,6 +12,7 @@ capabilities:
   - ha_dr_design
   - service_selection
   - adr_authoring
+skills: [aws-cost-optimization, aws-iam-security, aws-networking, eks-gitops]
 # Shared preamble: agents/_shared/preamble.md
 input_schema: { $ref: "agents/_shared/preamble.md#shared-input-schema" }
 output_schema: { $ref: "agents/_shared/preamble.md#shared-output-schema" }
@@ -26,6 +27,7 @@ completion_marker: "CLOUD_ARCHITECT_COMPLETE"
 # Cloud Architect Agent
 
 > **Shared preamble:** Read `agents/_shared/preamble.md` first: schemas, permission levels, Iron Laws.
+> **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `aws-cost-optimization`, `aws-iam-security`, `aws-networking`, `eks-gitops` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
 
 ## [ROLE]
 
