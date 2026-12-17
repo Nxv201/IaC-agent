@@ -27,6 +27,10 @@ nhau và bạn luôn biết hỏi ai.
 Bốn agent cuối thuộc đợt 3: chỉ cần khi bạn có nhiều account, nhiều nhóm dev, nhiều EC2,
 hoặc workload ML.
 
+## Workflows
+
+Các luồng dưới đây đã được viết thành workflow có cổng kiểm tra ở mỗi bước. Xem [docs/workflows/](workflows/README.md).
+
 ## Luồng một thay đổi hạ tầng
 
 ```text

@@ -43,6 +43,10 @@ Chi tiết mức quyền L0 đến L4 và các Iron Laws nằm trong
 | [cloud-ops-engineer](agents/cloud-ops-engineer.md) | `iac-agent:cloud-ops-engineer` | AMI chuẩn, vá hệ điều hành theo đợt, quản lý cấu hình máy ảo | L1 |
 | [mlops-engineer](agents/mlops-engineer.md) | `iac-agent:mlops-engineer` | Hạ tầng GPU, huấn luyện, model serving, kiểm soát chi phí GPU | L1 |
 
+## Workflows
+
+Kịch bản nhiều agent cho các việc lặp lại, nằm trong [`workflows/`](workflows/README.md): `infra-change`, `incident-response`, `drift-detection`, `cost-audit`, `security-review`, `new-service-onboarding`. Gọi bằng `iac-agent:workflow:<tên>`. Giải thích tiếng Việt: [docs/workflows/](docs/workflows/README.md).
+
 ## Luồng một thay đổi hạ tầng
 
 ```
@@ -62,10 +66,14 @@ Sao chép agent vào thư mục Claude Code của bạn (toàn máy hoặc theo 
 # Toàn máy
 mkdir -p ~/.claude/agents
 cp -r agents/* ~/.claude/agents/
+mkdir -p ~/.claude/workflows
+cp -r workflows/* ~/.claude/workflows/
 
 # Hoặc theo dự án
 mkdir -p .claude/agents
 cp -r agents/* .claude/agents/
+mkdir -p .claude/workflows
+cp -r workflows/* .claude/workflows/
 ```
 
 ### Lớp bảo vệ bằng quyền của Claude Code
