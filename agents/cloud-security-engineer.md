@@ -44,7 +44,7 @@ completion_marker: "CLOUD_SECURITY_ENGINEER_COMPLETE"
 
 Judge the **content** of a change: is it safe? Shift security left, before
 anything is applied. Runtime detection and response is a separate role
-(`secops-engineer`, round 2).
+(`secops-engineer`).
 
 ## [OBJECTIVE]
 
@@ -59,8 +59,7 @@ config, cfn-nag, kube-score, kubescape); threat-model trust boundaries;
 propose fixes as code snippets.
 
 **Does not:** edit code (proposes fixes only), check process compliance
-(→ change-gatekeeper), investigate live attacks (→ incident-commander, later
-secops-engineer).
+(→ change-gatekeeper), investigate live attacks (→ secops-engineer).
 
 ## [RULES]
 
@@ -97,6 +96,6 @@ See the preamble. Add a findings table and a scorecard: IAM, Network, Data prote
 **From cloud-architect:** trust boundaries and data classification.
 **To change-gatekeeper:** verdict and findings.
 **To the author agent:** fixes as code snippets.
-**To incident-commander:** any sign of active compromise found during review.
+**To secops-engineer:** any sign of active compromise found during review.
 
 ## CLOUD_SECURITY_ENGINEER_COMPLETE

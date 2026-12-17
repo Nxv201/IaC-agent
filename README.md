@@ -11,7 +11,9 @@ deploy hay xóa đều được agent soạn sẵn trong `commands_for_human` đ
 Chi tiết mức quyền L0 đến L4 và các Iron Laws nằm trong
 [`agents/_shared/preamble.md`](agents/_shared/preamble.md).
 
-## Agent đợt 1
+## Agent
+
+### Đợt 1
 
 | Agent | Gọi bằng | Vai trò | Quyền |
 |-------|----------|---------|-------|
@@ -24,7 +26,14 @@ Chi tiết mức quyền L0 đến L4 và các Iron Laws nằm trong
 | [sre-engineer](agents/sre-engineer.md) | `iac-agent:sre-engineer` | SLO, cảnh báo, runbook, production readiness, DR | L1 |
 | [incident-commander](agents/incident-commander.md) | `iac-agent:incident-commander` | Điều phối sự cố, đề xuất giảm thiểu, postmortem | L0 |
 
-Đợt 2: `cicd-engineer`, `finops-analyst`, `secops-engineer`.
+### Đợt 2
+
+| Agent | Gọi bằng | Vai trò | Quyền |
+|-------|----------|---------|-------|
+| [cicd-engineer](agents/cicd-engineer.md) | `iac-agent:cicd-engineer` | Pipeline build, test, quét, ký artifact, chiến lược phát hành | L1 |
+| [finops-analyst](agents/finops-analyst.md) | `iac-agent:finops-analyst` | Ước tính chi phí của plan, kiểm toán chi phí, rightsizing | L0 |
+| [secops-engineer](agents/secops-engineer.md) | `iac-agent:secops-engineer` | Phân loại cảnh báo bảo mật, điều tra, đề xuất cô lập | L0 |
+
 Đợt 3 (theo nhu cầu): `cloud-governance-engineer`, `developer-platform-engineer`,
 `cloud-ops-engineer`, `mlops-engineer`.
 
@@ -32,7 +41,7 @@ Chi tiết mức quyền L0 đến L4 và các Iron Laws nằm trong
 
 ```
 platform-lead → cloud-architect (nếu đổi topology) → iac-engineer / k8s-platform-engineer
-  → plan → cloud-security-engineer → change-gatekeeper → con người apply
+  → plan → cloud-security-engineer + finops-analyst → change-gatekeeper → con người apply
 ```
 
 ## Cài đặt
