@@ -1,0 +1,64 @@
+# IaC Agent
+
+Bộ agent cho Claude Code phục vụ công việc DevOps, SRE và cloud, lấy cảm hứng từ
+[nv-minh/Engineer-team](https://github.com/nv-minh/Engineer-team). Trọng tâm hiện tại là AWS,
+Terraform, CloudFormation và Kubernetes (EKS) với GitOps.
+
+## Chế độ hoạt động hiện tại
+
+Agent **chỉ sinh code, đề xuất và chạy plan / dry-run** (mức quyền L1). Mọi lệnh apply,
+deploy hay xóa đều được agent soạn sẵn trong `commands_for_human` để con người tự chạy.
+Chi tiết mức quyền L0 đến L4 và các Iron Laws nằm trong
+[`agents/_shared/preamble.md`](agents/_shared/preamble.md).
+
+## Agent đợt 1
+
+| Agent | Gọi bằng | Vai trò | Quyền |
+|-------|----------|---------|-------|
+| [platform-lead](agents/platform-lead.md) | `iac-agent:platform-lead` | Điểm vào, phân loại yêu cầu, chọn agent, gộp kết quả | L0 |
+| [change-gatekeeper](agents/change-gatekeeper.md) | `iac-agent:change-gatekeeper` | Xét quy trình của mọi thay đổi trước khi apply | L0, có quyền chặn |
+| [cloud-architect](agents/cloud-architect.md) | `iac-agent:cloud-architect` | Thiết kế kiến trúc, ADR | L0 |
+| [iac-engineer](agents/iac-engineer.md) | `iac-agent:iac-engineer` | Terraform, CloudFormation, script; plan và drift | L1 |
+| [k8s-platform-engineer](agents/k8s-platform-engineer.md) | `iac-agent:k8s-platform-engineer` | Mọi thứ bên trong cluster, qua GitOps | L1 |
+| [cloud-security-engineer](agents/cloud-security-engineer.md) | `iac-agent:cloud-security-engineer` | Review bảo mật trước khi thay đổi | L0, có quyền chặn |
+| [sre-engineer](agents/sre-engineer.md) | `iac-agent:sre-engineer` | SLO, cảnh báo, runbook, production readiness, DR | L1 |
+| [incident-commander](agents/incident-commander.md) | `iac-agent:incident-commander` | Điều phối sự cố, đề xuất giảm thiểu, postmortem | L0 |
+
+Đợt 2: `cicd-engineer`, `finops-analyst`, `secops-engineer`.
+Đợt 3 (theo nhu cầu): `cloud-governance-engineer`, `developer-platform-engineer`,
+`cloud-ops-engineer`, `mlops-engineer`.
+
+## Luồng một thay đổi hạ tầng
+
+```
+platform-lead → cloud-architect (nếu đổi topology) → iac-engineer / k8s-platform-engineer
+  → plan → cloud-security-engineer → change-gatekeeper → con người apply
+```
+
+## Cài đặt
+
+Sao chép agent vào thư mục Claude Code của bạn (toàn máy hoặc theo dự án):
+
+```bash
+# Toàn máy
+mkdir -p ~/.claude/agents
+cp -r agents/* ~/.claude/agents/
+
+# Hoặc theo dự án
+mkdir -p .claude/agents
+cp -r agents/* .claude/agents/
+```
+
+### Lớp bảo vệ bằng quyền của Claude Code
+
+[`templates/settings.json`](templates/settings.json) chặn các lệnh làm thay đổi hạ tầng
+(`terraform apply/destroy`, `kubectl apply/delete`, `helm upgrade`, `aws cloudformation execute-change-set`…)
+và cho phép các lệnh chỉ đọc hoặc plan. Gộp nội dung vào `~/.claude/settings.json` hoặc
+`.claude/settings.json` của dự án.
+
+Danh sách chặn là lưới an toàn, không đầy đủ: nó không bao phủ hết các lệnh `aws ... delete-*`.
+Lớp bảo vệ chính vẫn là credential AWS **chỉ đọc** cho phiên chạy agent.
+
+## Tài liệu thiết kế vai trò
+
+Bản thiết kế đầy đủ 15 vai trò, ranh giới và mức quyền được thống nhất trước khi viết repo này.
