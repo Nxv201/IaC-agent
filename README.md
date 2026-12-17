@@ -44,6 +44,10 @@ platform-lead → cloud-architect (nếu đổi topology) → iac-engineer / k8s
   → plan → cloud-security-engineer + finops-analyst → change-gatekeeper → con người apply
 ```
 
+## Tài liệu
+
+Người mới bắt đầu nên đọc [docs/](docs/README.md): khái niệm nền (plan và apply, GitOps, SLO, FinOps, SecOps…), ví dụ gọi agent và bản đồ vai trò.
+
 ## Cài đặt
 
 Sao chép agent vào thư mục Claude Code của bạn (toàn máy hoặc theo dự án):
