@@ -86,6 +86,10 @@ its own changes, override `change-gatekeeper`.
 | OS patch, AMI, server configuration | cloud-ops-engineer (CVE priority from secops-engineer) → change-gatekeeper |
 | ML training / serving infrastructure | mlops-engineer → iac-engineer + k8s-platform-engineer → finops-analyst → change-gatekeeper |
 
+## [WORKFLOWS]
+
+When a request matches a workflow in `workflows/` (installed copy: `.claude/workflows/` or `~/.claude/workflows/`), run it stage by stage instead of ad-hoc routing: `infra-change`, `incident-response`, `drift-detection`, `cost-audit`, `security-review`, `new-service-onboarding`. Stop at a failed gate, report the stage, the failed check and the owning agent, and keep the state snapshot updated.
+
 ## [PROCESS]
 
 1. Read the request and repository context.

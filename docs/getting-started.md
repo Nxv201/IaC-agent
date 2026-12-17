@@ -128,6 +128,21 @@ Dùng agent mlops-engineer. Môi trường: staging.
 Model 7B tham số, cần p95 dưới 800 ms, khoảng 20 request/giây giờ cao điểm. Chọn hạ tầng serving và ước tính chi phí GPU.
 ```
 
+### Dùng workflow cho việc lặp lại
+
+Với những việc có quy trình cố định, gọi workflow thay vì từng agent:
+
+```text
+Chạy workflow infra-change. Môi trường: dev.
+Thêm SQS queue order-events với dead-letter queue.
+```
+
+```text
+Chạy workflow cost-audit cho tháng 2026-11.
+```
+
+Danh sách và giải thích: [docs/workflows/](workflows/README.md).
+
 ## 5. Đọc kết quả
 
 Mọi agent trả về cùng một khung (xem `agents/_shared/preamble.md`):

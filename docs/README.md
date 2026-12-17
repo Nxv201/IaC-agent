@@ -9,6 +9,10 @@ agent áp dụng nó.
 1. [Bắt đầu nhanh](getting-started.md): cài agent, gọi agent đầu tiên, các ví dụ thường dùng.
 2. [Tổng quan các agent](agents-overview.md): ai làm gì, ai bàn giao cho ai, nên gọi agent nào.
 
+## Workflows
+
+[Sáu kịch bản nhiều agent](workflows/README.md) cho các việc lặp lại: thay đổi hạ tầng, xử lý sự cố, phát hiện drift, kiểm toán chi phí, rà soát bảo mật, đưa service mới lên production. Mỗi bài giải thích lý do của từng bước.
+
 ## Khái niệm nền
 
 Đọc theo thứ tự nếu bạn mới bắt đầu:
