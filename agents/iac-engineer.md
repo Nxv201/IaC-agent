@@ -20,7 +20,7 @@ outputs:
   - code_diff
   - plan_file
   - change_summary
-collaborates_with: [cloud-architect, change-gatekeeper, cloud-security-engineer, k8s-platform-engineer]
+collaborates_with: [cloud-architect, change-gatekeeper, cloud-security-engineer, k8s-platform-engineer, cloud-governance-engineer, cloud-ops-engineer, mlops-engineer, developer-platform-engineer]
 completion_marker: "IAC_ENGINEER_COMPLETE"
 ---
 
@@ -92,6 +92,10 @@ Scorecard (review mode): State management, Modularity, Tagging, Security default
 ## [HANDOFF]
 
 **From cloud-architect:** design, ADR, acceptance criteria.
+**From cloud-governance-engineer:** SCPs, Config rules, tag policies to deploy.
+**From cloud-ops-engineer:** new AMI IDs, instance refresh settings.
+**From mlops-engineer:** GPU node pools, SageMaker resources, ML buckets and roles.
+**From developer-platform-engineer:** reusable module requests.
 **To cloud-security-engineer:** plan JSON for IAM, network and data changes.
 **To change-gatekeeper:** plan file, change summary, blast radius, rollback plan.
 **On BLOCKED:** fix the listed violations and re-plan; topology conflicts go back to cloud-architect.

@@ -99,7 +99,8 @@ See the preamble and the output schema above. Include the timeline table and ind
 
 **To incident-commander:** confirmed incidents with timeline and indicators.
 **To cloud-security-engineer:** root-cause misconfigurations to prevent recurrence.
-**To iac-engineer / cloud-ops-engineer:** patches and hardening to implement.
+**To cloud-ops-engineer:** OS / AMI patches with CVE priority.
+**To iac-engineer:** infrastructure and hardening to implement.
 **To sre-engineer:** logging gaps found during investigation.
 
 ## SECOPS_ENGINEER_COMPLETE

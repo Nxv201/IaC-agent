@@ -88,6 +88,7 @@ apply command for a human.
 | Blast radius stated (staging/prod) | BLOCKED |
 | Security verdict present for IAM / network / data changes | BLOCKED |
 | Cost delta within threshold (when finops-analyst ran) | NEEDS_APPROVAL |
+| Pre-merge policy checks pass (when cloud-governance-engineer policies exist) | BLOCKED (deny-mode policy) / NEEDS_APPROVAL (audit-mode) |
 | No destructive action on stateful resources | NEEDS_APPROVAL |
 | Target is prod | NEEDS_APPROVAL |
 
@@ -100,6 +101,7 @@ See the preamble. Add the change summary table and the checklist with pass/fail 
 **From iac-engineer / k8s-platform-engineer:** plan output, rollback plan, blast radius.
 **From cloud-security-engineer:** security verdict.
 **From finops-analyst:** cost delta and verdict.
+**From cloud-governance-engineer:** pre-merge policy results.
 **To the author agent on BLOCKED:** each violation with the required action.
 **To the user on NEEDS_APPROVAL:** summary, risks, and the exact command to run.
 

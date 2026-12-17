@@ -36,7 +36,7 @@ output_schema:
         type: object
         properties: { resource: { type: string }, action: { type: string }, monthly_saving: { type: string }, risk: { type: string }, effort: { type: string } }
     result: { type: object }
-collaborates_with: [cloud-architect, iac-engineer, change-gatekeeper, sre-engineer]
+collaborates_with: [cloud-architect, iac-engineer, change-gatekeeper, sre-engineer, mlops-engineer]
 completion_marker: "FINOPS_ANALYST_COMPLETE"
 ---
 

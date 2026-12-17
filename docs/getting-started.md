@@ -100,6 +100,34 @@ GuardDuty báo UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.Outside
 finding id ...
 ```
 
+**Thêm luật cho cả tổ chức**
+
+```text
+Dùng agent cloud-governance-engineer.
+Tôi muốn mọi S3 bucket bắt buộc mã hóa và chặn public. Viết policy, chạy ở chế độ audit trước.
+```
+
+**Vá lỗ hổng hệ điều hành trên EC2**
+
+```text
+Dùng agent cloud-ops-engineer. Môi trường: prod.
+CVE-xxxx-yyyy ảnh hưởng OpenSSL trên các máy Amazon Linux 2023 trong ASG web-asg. Lập kế hoạch vá theo đợt.
+```
+
+**Chuẩn hóa cách tạo service mới**
+
+```text
+Dùng agent developer-platform-engineer.
+Tạo golden path cho API Node.js chạy trên EKS: repo mẫu, pipeline, manifest, cảnh báo SLO mặc định.
+```
+
+**Đưa model lên production**
+
+```text
+Dùng agent mlops-engineer. Môi trường: staging.
+Model 7B tham số, cần p95 dưới 800 ms, khoảng 20 request/giây giờ cao điểm. Chọn hạ tầng serving và ước tính chi phí GPU.
+```
+
 ## 5. Đọc kết quả
 
 Mọi agent trả về cùng một khung (xem `agents/_shared/preamble.md`):

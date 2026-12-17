@@ -78,6 +78,9 @@ See the preamble. Scorecard: Resource management, Health checks, Security contex
 ## [HANDOFF]
 
 **From iac-engineer:** cluster endpoint, IAM roles for service accounts, node group labels / taints.
+**From cloud-governance-engineer:** admission policies (Kyverno / Gatekeeper) to deploy.
+**From mlops-engineer:** serving manifests and GPU scheduling config to review.
+**From developer-platform-engineer:** chart and template requests.
 **To sre-engineer:** new service details for probes, SLOs and alerts.
 **To cloud-security-engineer:** RBAC, NetworkPolicy and pod security changes.
 **To change-gatekeeper:** diff output, blast radius, rollback plan before merge to a prod-synced branch.
