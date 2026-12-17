@@ -1,0 +1,37 @@
+# GENERATED from templates/settings.json (permissions.deny). One command prefix per line.
+terraform apply
+terraform destroy
+terraform import
+terraform state rm
+terraform state mv
+terraform state push
+terraform force-unlock
+terraform taint
+terraform untaint
+tofu apply
+tofu destroy
+aws cloudformation execute-change-set
+aws cloudformation delete-stack
+aws cloudformation deploy
+aws cloudformation update-stack
+aws cloudformation create-stack
+aws s3 rm
+aws s3 rb
+kubectl apply
+kubectl create
+kubectl delete
+kubectl edit
+kubectl patch
+kubectl replace
+kubectl scale
+kubectl drain
+kubectl cordon
+kubectl rollout restart
+kubectl rollout undo
+helm install
+helm upgrade
+helm uninstall
+helm rollback
+argocd app sync
+argocd app delete
+ansible-playbook

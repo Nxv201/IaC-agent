@@ -58,11 +58,11 @@ Manifest (gitops/)  → kustomize + diff (agent) → merge PR (bạn)         �
 
 ## Các bước
 
-Mỗi workflow gọi bằng `/iac-<tên>` (ví dụ `/iac-infra-change`) hoặc mô tả bằng lời; Claude Code điều phối các agent như subagent.
+Mỗi workflow gọi bằng `/iac-<tên>` (ví dụ `/iac-infra-change`) hoặc mô tả bằng lời; Claude Code điều phối các agent như subagent. Dùng GitHub Copilot cũng được, xem [bước 1, mục 5](steps/01-cai-dat-va-goi-agent.md#5-tùy-chọn-làm-demo-bằng-github-copilot).
 
 | Bước | Bạn làm | Agent / workflow | File sinh ra |
 |------|---------|------------------|--------------|
-| [1. Cài đặt và gọi agent đầu tiên](steps/01-cai-dat-va-goi-agent.md) | Cài Claude Code trên Windows (WSL), cài agent vào demo | `platform-lead` | `.claude/` (không commit) |
+| [1. Cài đặt và gọi agent đầu tiên](steps/01-cai-dat-va-goi-agent.md) | Cài Claude Code trên Windows (WSL), cài agent vào demo | `platform-lead` | `.claude/` (không commit); dùng Copilot thì `.github/` qua `setup-copilot.sh` |
 | [2. Hạ tầng AWS bằng Terraform](steps/02-infra-change-terraform.md) | Mô tả nhu cầu: VPC, EKS, RDS | workflow `infra-change` | [`infra/terraform/`](infra/terraform/), [ADR-001](architecture/adr-001-demo-shop-platform.md), [kết quả plan](sample-output/terraform-plan-dev-summary.txt) |
 | [3. Đưa service lên Kubernetes bằng GitOps](steps/03-new-service-onboarding.md) | Mô tả service | workflow `new-service-onboarding` | [`gitops/apps/demo-shop/`](gitops/apps/demo-shop/), [`gitops/argocd/`](gitops/argocd/) |
 | [4. Giám sát và SLO](steps/04-observability-slo.md) | Chọn Prometheus + Grafana, đặt mục tiêu SLO | workflow `observability-setup`, `slo-definition` | [`gitops/platform/monitoring/`](gitops/platform/monitoring/), [`observability/`](observability/) |
@@ -90,6 +90,7 @@ examples/demo-shop/
 ├── steps/                    # Hướng dẫn từng bước
 └── scripts/
     ├── setup-claude.sh       # Cài agent vào .claude/ của demo
+    ├── setup-copilot.sh      # Cài bản GitHub Copilot vào .github/ của demo
     ├── check-all.sh          # Chạy mọi kiểm tra, không cần AWS
     └── extract-monitoring-config.py
 ```

@@ -1,6 +1,6 @@
 # IaC Agent
 
-Bộ agent cho Claude Code phục vụ công việc DevOps, SRE và cloud, lấy cảm hứng từ
+Bộ agent cho Claude Code (và GitHub Copilot) phục vụ công việc DevOps, SRE và cloud, lấy cảm hứng từ
 [nv-minh/Engineer-team](https://github.com/nv-minh/Engineer-team). Trọng tâm hiện tại là AWS,
 Terraform, CloudFormation và Kubernetes (EKS) với GitOps.
 
@@ -99,6 +99,19 @@ và cho phép các lệnh chỉ đọc hoặc plan. Gộp nội dung vào `~/.cl
 
 Danh sách chặn là lưới an toàn, không đầy đủ: nó không bao phủ hết các lệnh `aws ... delete-*`.
 Lớp bảo vệ chính vẫn là credential AWS **chỉ đọc** cho phiên chạy agent.
+
+## Dùng với GitHub Copilot
+
+Có bản cho **GitHub Copilot** (VS Code chế độ Agent, Copilot CLI, Copilot cloud agent) trong [`copilot/`](copilot/README.md):
+custom agent `.github/agents/*.agent.md`, skill và workflow `.github/skills/`, luật L1 luôn nạp và hook `iac-guard`
+chặn apply / delete. Bản này được **sinh tự động** từ `agents/`, `skills/` và `templates/settings.json` bằng
+`python3 scripts/build-copilot.py` (CI kiểm tra đồng bộ), nên cách dùng với Claude Code giữ nguyên.
+
+```bash
+bash scripts/install-copilot.sh ~/code/du-an-ha-tang          # Windows: scripts\install-copilot.ps1
+```
+
+Hướng dẫn cài, gọi agent và giới hạn của lớp bảo vệ: [docs/copilot.md](docs/copilot.md).
 
 ## Tài liệu thiết kế vai trò
 
