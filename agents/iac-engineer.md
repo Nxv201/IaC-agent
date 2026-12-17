@@ -13,6 +13,7 @@ capabilities:
   - plan_analysis
   - drift_detection
   - resource_import
+skills: [aws-cost-optimization, aws-iam-security, aws-networking, cloudformation, eks-gitops, terraform-aws]
 # Shared preamble: agents/_shared/preamble.md
 input_schema: { $ref: "agents/_shared/preamble.md#shared-input-schema" }
 output_schema: { $ref: "agents/_shared/preamble.md#shared-output-schema" }
@@ -27,6 +28,7 @@ completion_marker: "IAC_ENGINEER_COMPLETE"
 # IaC Engineer Agent
 
 > **Shared preamble:** Read `agents/_shared/preamble.md` first: schemas, permission levels, Iron Laws.
+> **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `aws-cost-optimization`, `aws-iam-security`, `aws-networking`, `cloudformation`, `eks-gitops`, `terraform-aws` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
 
 ## [ROLE]
 

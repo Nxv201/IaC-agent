@@ -16,6 +16,15 @@ cp -r agents/* .claude/agents/
 
 Thư mục `agents/_shared/` phải được sao chép cùng, vì mọi agent đọc `preamble.md` trong đó.
 
+Cài thêm skills (gói kiến thức Terraform, EKS, IAM…) để agent làm đúng chuẩn từng nền tảng:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -r skills/* ~/.claude/skills/
+```
+
+Xem [Skills](skills/README.md) để hiểu skill là gì và cách gọi.
+
 ## 2. Bật lớp bảo vệ lệnh
 
 Gộp nội dung `templates/settings.json` vào `.claude/settings.json` của dự án. File này

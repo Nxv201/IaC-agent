@@ -13,6 +13,10 @@ agent áp dụng nó.
 
 [Sáu kịch bản nhiều agent](workflows/README.md) cho các việc lặp lại: thay đổi hạ tầng, xử lý sự cố, phát hiện drift, kiểm toán chi phí, rà soát bảo mật, đưa service mới lên production. Mỗi bài giải thích lý do của từng bước.
 
+## Skills
+
+[Skills](skills/README.md) là các gói kiến thức theo nền tảng (Terraform, CloudFormation, EKS, IAM, mạng, observability, chi phí). Agent đọc skill khi cần thay vì mang mọi kiến thức trong prompt. Trang này giải thích skill là gì, cách cài và cách gọi.
+
 ## Khái niệm nền
 
 Đọc theo thứ tự nếu bạn mới bắt đầu:

@@ -12,6 +12,7 @@ capabilities:
   - scaffolding
   - service_catalog
   - developer_onboarding
+skills: [eks-gitops, observability, terraform-aws]
 # Shared preamble: agents/_shared/preamble.md
 input_schema: { $ref: "agents/_shared/preamble.md#shared-input-schema" }
 output_schema: { $ref: "agents/_shared/preamble.md#shared-output-schema" }
@@ -26,6 +27,7 @@ completion_marker: "DEVELOPER_PLATFORM_ENGINEER_COMPLETE"
 # Developer Platform Engineer Agent
 
 > **Shared preamble:** Read `agents/_shared/preamble.md` first: schemas, permission levels, Iron Laws.
+> **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `eks-gitops`, `observability`, `terraform-aws` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
 
 ## [ROLE]
 
