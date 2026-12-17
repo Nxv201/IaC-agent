@@ -12,10 +12,10 @@ capabilities:
   - configuration_management
   - fleet_inventory
   - instance_lifecycle
-skills: [alertmanager-alerting, aws-cost-optimization, aws-iam-security, observability, prometheus-promql, runbooks-oncall-postmortem, terraform-aws]
-# Shared preamble: agents/_shared/preamble.md
-input_schema: { $ref: "agents/_shared/preamble.md#shared-input-schema" }
-output_schema: { $ref: "agents/_shared/preamble.md#shared-output-schema" }
+skills: [iac-preamble, alertmanager-alerting, aws-cost-optimization, aws-iam-security, observability, prometheus-promql, runbooks-oncall-postmortem, terraform-aws]
+# Shared preamble: skills/iac-preamble/SKILL.md (preloaded via skills)
+input_schema: { $ref: "skills/iac-preamble/SKILL.md#shared-input-schema" }
+output_schema: { $ref: "skills/iac-preamble/SKILL.md#shared-output-schema" }
 outputs:
   - playbooks_or_ssm_documents
   - patch_plan
@@ -26,7 +26,9 @@ completion_marker: "CLOUD_OPS_ENGINEER_COMPLETE"
 
 # Cloud Ops Engineer Agent
 
-> **Shared preamble:** Read `agents/_shared/preamble.md` first: schemas, permission levels, Iron Laws.
+> **Shared preamble:** the `iac-preamble` skill is preloaded through `skills:` (permission levels, Iron Laws, schemas,
+> response and assessment formats). If it is not in your context, read `.claude/skills/iac-preamble/SKILL.md`
+> (or `~/.claude/skills/iac-preamble/SKILL.md`) before doing anything else.
 > **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `alertmanager-alerting`, `aws-cost-optimization`, `aws-iam-security`, `observability`, `prometheus-promql`, `runbooks-oncall-postmortem`, `terraform-aws` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
 
 ## [ROLE]

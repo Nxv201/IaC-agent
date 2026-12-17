@@ -12,8 +12,8 @@ capabilities:
   - destructive_change_detection
   - environment_verification
   - approval_routing
-skills: [cloudformation, terraform-aws]
-# Shared preamble: agents/_shared/preamble.md
+skills: [iac-preamble, cloudformation, terraform-aws]
+# Shared preamble: skills/iac-preamble/SKILL.md (preloaded via skills)
 input_schema:
   type: object
   required: [plan_output, environment]
@@ -39,7 +39,9 @@ completion_marker: "CHANGE_GATEKEEPER_COMPLETE"
 
 # Change Gatekeeper Agent
 
-> **Shared preamble:** Read `agents/_shared/preamble.md` first: schemas, permission levels, Iron Laws.
+> **Shared preamble:** the `iac-preamble` skill is preloaded through `skills:` (permission levels, Iron Laws, schemas,
+> response and assessment formats). If it is not in your context, read `.claude/skills/iac-preamble/SKILL.md`
+> (or `~/.claude/skills/iac-preamble/SKILL.md`) before doing anything else.
 > **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `cloudformation`, `terraform-aws` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
 
 ## [ROLE]

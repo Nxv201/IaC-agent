@@ -1,8 +1,10 @@
 ---
-name: capacity-review
+name: iac-capacity-review
 description: "Quarterly or pre-event capacity review: measure peaks and saturation per layer, check quotas and scaling limits, forecast, optionally plan a non-prod load test, and propose sized and priced changes. Load tests and changes are run by humans."
-trigger: iac-agent:workflow:capacity-review
-version: 0.1.0
+trigger: /iac-capacity-review
+argument-hint: "[environment] [what to do]"
+type: workflow
+version: 0.2.0
 max_permission_level: L1
 agents_used: [platform-lead, sre-engineer, k8s-platform-engineer, iac-engineer, finops-analyst, cloud-architect, change-gatekeeper]
 skills_used: [capacity-load-testing, prometheus-promql, slo-engineering, eks-gitops, aws-cost-optimization]
@@ -13,6 +15,13 @@ outputs: [capacity_table, forecast, quota_findings, load_test_plan, proposed_cha
 ---
 
 # Capacity Review Workflow
+
+> **How to run.** You (the main Claude Code session) are the orchestrator. Follow the
+> `iac-orchestration` skill (`${CLAUDE_SKILL_DIR}/../iac-orchestration/SKILL.md`): post the stage plan,
+> run each stage by calling the named subagents with the Agent tool (independent ones in parallel),
+> check every gate yourself, keep the state snapshot, and stop at human gates. Never run commands above L1.
+>
+> Request: $ARGUMENTS
 
 ```text
 SCOPE → MEASURE → LIMITS & QUOTAS → FORECAST → (LOAD TEST PLAN) → PROPOSE → PRICE → REVIEW → REPORT

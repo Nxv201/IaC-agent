@@ -1,8 +1,10 @@
 ---
-name: incident-response
+name: iac-incident-response
 description: "Restore service first, then find root cause: triage, change correlation, mitigation proposals run by a human, verification, communication and a blameless postmortem with owned action items."
-trigger: iac-agent:workflow:incident-response
-version: 0.1.0
+trigger: /iac-incident-response
+argument-hint: "[environment] [what to do]"
+type: workflow
+version: 0.2.0
 max_permission_level: L0
 agents_used: [incident-commander, secops-engineer, sre-engineer, iac-engineer, k8s-platform-engineer, cloud-ops-engineer]
 inputs:
@@ -12,6 +14,13 @@ outputs: [severity, timeline, mitigation_options, commands_for_human, status_upd
 ---
 
 # Incident Response Workflow
+
+> **How to run.** You (the main Claude Code session) are the orchestrator. Follow the
+> `iac-orchestration` skill (`${CLAUDE_SKILL_DIR}/../iac-orchestration/SKILL.md`): post the stage plan,
+> run each stage by calling the named subagents with the Agent tool (independent ones in parallel),
+> check every gate yourself, keep the state snapshot, and stop at human gates. Never run commands above L1.
+>
+> Request: $ARGUMENTS
 
 ```text
 TRIAGE → WHAT CHANGED → (SECURITY?) → MITIGATE → VERIFY → COMMUNICATE → POSTMORTEM → FOLLOW-UP

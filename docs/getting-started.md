@@ -14,9 +14,9 @@ mkdir -p .claude/agents
 cp -r agents/* .claude/agents/
 ```
 
-Thư mục `agents/_shared/` phải được sao chép cùng, vì mọi agent đọc `preamble.md` trong đó.
+**Bắt buộc cài cả skills** (bước dưới): luật chung của mọi agent (mức quyền, Iron Laws, khung trả lời) nằm trong skill `iac-preamble`, và workflow cũng là skill.
 
-Cài thêm skills (gói kiến thức Terraform, EKS, IAM…) để agent làm đúng chuẩn từng nền tảng:
+Cài skills: luật chung `iac-preamble`, các workflow `iac-*` và gói kiến thức Terraform, EKS, IAM…:
 
 ```bash
 mkdir -p ~/.claude/skills
@@ -139,7 +139,12 @@ Model 7B tham số, cần p95 dưới 800 ms, khoảng 20 request/giây giờ ca
 
 ### Dùng workflow cho việc lặp lại
 
-Với những việc có quy trình cố định, gọi workflow thay vì từng agent:
+Với những việc có quy trình cố định, gọi workflow thay vì từng agent. Gõ lệnh `/iac-<tên>`
+hoặc chỉ cần mô tả bằng lời, Claude sẽ tự chọn workflow:
+
+```text
+/iac-infra-change Môi trường: dev. Thêm SQS queue order-events với dead-letter queue.
+```
 
 ```text
 Chạy workflow infra-change. Môi trường: dev.
@@ -152,9 +157,20 @@ Chạy workflow cost-audit cho tháng 2026-11.
 
 Danh sách và giải thích: [docs/workflows/](workflows/README.md).
 
+### Khi cần chọn giữa nhiều phương án
+
+```text
+/iac-multi-review Môi trường: prod. Nên dùng RDS Proxy, PgBouncer hay tăng cỡ instance để xử lý thiếu kết nối DB?
+Ràng buộc: ngân sách thêm tối đa 100 USD/tháng, đội 2 người, SLO 99.9%.
+```
+
+Nhiều agent (kiến trúc, bảo mật, chi phí, độ tin cậy, vận hành) chấm điểm song song và độc lập,
+phản biện chéo chỗ bất đồng, rồi trả về ma trận đánh đổi và ADR khuyến nghị. Xem
+[cơ chế phối hợp](concepts/multi-agent-collaboration.md).
+
 ## 5. Đọc kết quả
 
-Mọi agent trả về cùng một khung (xem `agents/_shared/preamble.md`):
+Mọi agent trả về cùng một khung (xem `skills/iac-preamble/SKILL.md`):
 
 | Trường | Ý nghĩa |
 |--------|---------|

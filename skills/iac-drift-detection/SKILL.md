@@ -1,8 +1,10 @@
 ---
-name: drift-detection
+name: iac-drift-detection
 description: "Find where live infrastructure differs from code, classify each difference, and route it to import, revert or owner decision. Read-only; never fixes drift by applying."
-trigger: iac-agent:workflow:drift-detection
-version: 0.1.0
+trigger: /iac-drift-detection
+argument-hint: "[environment] [what to do]"
+type: workflow
+version: 0.2.0
 max_permission_level: L1
 agents_used: [platform-lead, iac-engineer, k8s-platform-engineer, cloud-security-engineer, cloud-governance-engineer]
 inputs:
@@ -12,6 +14,13 @@ outputs: [drift_report, classification, follow_up_changes]
 ---
 
 # Drift Detection Workflow
+
+> **How to run.** You (the main Claude Code session) are the orchestrator. Follow the
+> `iac-orchestration` skill (`${CLAUDE_SKILL_DIR}/../iac-orchestration/SKILL.md`): post the stage plan,
+> run each stage by calling the named subagents with the Agent tool (independent ones in parallel),
+> check every gate yourself, keep the state snapshot, and stop at human gates. Never run commands above L1.
+>
+> Request: $ARGUMENTS
 
 ```text
 SCOPE → DETECT (IaC ∥ GitOps) → CLASSIFY → SECURITY TRIAGE → ROUTE → REPORT

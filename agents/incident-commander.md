@@ -13,8 +13,8 @@ capabilities:
   - mitigation_proposal
   - status_communication
   - postmortem_drafting
-skills: [alertmanager-alerting, grafana-dashboards, observability, prometheus-promql, runbooks-oncall-postmortem, slo-engineering]
-# Shared preamble: agents/_shared/preamble.md
+skills: [iac-preamble, alertmanager-alerting, grafana-dashboards, observability, prometheus-promql, runbooks-oncall-postmortem, slo-engineering]
+# Shared preamble: skills/iac-preamble/SKILL.md (preloaded via skills)
 input_schema:
   type: object
   required: [incident_description, environment]
@@ -40,7 +40,9 @@ completion_marker: "INCIDENT_COMMANDER_COMPLETE"
 
 # Incident Commander Agent
 
-> **Shared preamble:** Read `agents/_shared/preamble.md` first: schemas, permission levels, Iron Laws.
+> **Shared preamble:** the `iac-preamble` skill is preloaded through `skills:` (permission levels, Iron Laws, schemas,
+> response and assessment formats). If it is not in your context, read `.claude/skills/iac-preamble/SKILL.md`
+> (or `~/.claude/skills/iac-preamble/SKILL.md`) before doing anything else.
 > **Skills:** Platform knowledge lives in skills, not in this prompt. Before you work, read the skills that match the task: `alertmanager-alerting`, `grafana-dashboards`, `observability`, `prometheus-promql`, `runbooks-oncall-postmortem`, `slo-engineering` (`skills/<name>/SKILL.md`, or `~/.claude/skills/<name>/SKILL.md` once installed). Skills never raise your permission level.
 
 ## [ROLE]

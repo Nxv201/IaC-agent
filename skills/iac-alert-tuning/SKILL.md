@@ -1,8 +1,10 @@
 ---
-name: alert-tuning
+name: iac-alert-tuning
 description: "Periodic review of alert noise: collect firing history and paging data, classify each alert (actionable, noisy, duplicate, wrong severity, dead), propose rule and routing changes as code, and check runbook coverage. Never silences or deletes alerts directly."
-trigger: iac-agent:workflow:alert-tuning
-version: 0.1.0
+trigger: /iac-alert-tuning
+argument-hint: "[environment] [what to do]"
+type: workflow
+version: 0.2.0
 max_permission_level: L1
 agents_used: [platform-lead, sre-engineer, incident-commander, change-gatekeeper]
 skills_used: [alertmanager-alerting, prometheus-promql, slo-engineering, runbooks-oncall-postmortem]
@@ -13,6 +15,13 @@ outputs: [alert_inventory, noise_report, rule_changes, routing_changes, runbook_
 ---
 
 # Alert Tuning Workflow
+
+> **How to run.** You (the main Claude Code session) are the orchestrator. Follow the
+> `iac-orchestration` skill (`${CLAUDE_SKILL_DIR}/../iac-orchestration/SKILL.md`): post the stage plan,
+> run each stage by calling the named subagents with the Agent tool (independent ones in parallel),
+> check every gate yourself, keep the state snapshot, and stop at human gates. Never run commands above L1.
+>
+> Request: $ARGUMENTS
 
 ```text
 COLLECT → CLASSIFY → PROPOSE CHANGES → TEST → SAFETY CHECK → REVIEW → REPORT

@@ -7,9 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 REPO_ROOT="$(cd ../.. && pwd)"
 
-mkdir -p .claude/agents .claude/workflows .claude/skills
+mkdir -p .claude/agents .claude/skills
 cp -r "$REPO_ROOT"/agents/. .claude/agents/
-cp -r "$REPO_ROOT"/workflows/. .claude/workflows/
 cp -r "$REPO_ROOT"/skills/. .claude/skills/
 
 # Lớp bảo vệ: chặn apply/destroy/kubectl apply..., cho phép plan/validate/diff.
@@ -21,6 +20,6 @@ else
 fi
 
 echo "Agent:    $(ls .claude/agents/*.md | wc -l) file"
-echo "Workflow: $(ls .claude/workflows/*.md | wc -l) file"
-echo "Skill:    $(ls -d .claude/skills/*/ | wc -l) thư mục"
+echo "Workflow: $(grep -l '^type: workflow' .claude/skills/*/SKILL.md | wc -l) skill (/iac-...)"
+echo "Skill:    $(ls -d .claude/skills/*/ | wc -l) thư mục (gồm workflow, luật chung và kiến thức)"
 echo "Xong. Chạy 'claude' trong thư mục examples/demo-shop."

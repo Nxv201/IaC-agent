@@ -22,7 +22,7 @@ Runbook: .../observability/runbooks/demo-shop/slo-burn.md
 ### Gõ gì
 
 ```text
-Chạy workflow incident-response. Môi trường: dev.
+/iac-incident-response Môi trường: dev.
 Từ 14:21 (giờ Việt Nam) cảnh báo DemoShopAvailabilityBudgetBurnFast đang firing.
 Dashboard cho thấy khoảng 30% request trả 5xx ở mọi route, p99 lên 2 giây.
 Log pod có "PoolTimeout" và "remaining connection slots are reserved".
@@ -69,7 +69,7 @@ Giai đoạn 5 VERIFY: 14:45 tỷ lệ 5xx 0.3% (dưới mục tiêu 0.5%), Data
 ### Gõ gì
 
 ```text
-Chạy workflow postmortem cho sự cố INC-2026-12-10 (SEV2), khoảng thời gian 14:00-15:00 giờ Việt Nam.
+/iac-postmortem Cho sự cố INC-2026-12-10 (SEV2), khoảng thời gian 14:00-15:00 giờ Việt Nam.
 Nhật ký ở incidents/2026-12-10-db-connection-exhaustion/incident-log.md.
 SLO ở observability/slo/demo-shop-slo.md.
 ```
@@ -88,7 +88,7 @@ Bản đầy đủ: [postmortem.md](../incidents/2026-12-10-db-connection-exhaus
 Mỗi việc cần làm chạy tiếp bằng workflow tương ứng. Ví dụ việc số 1:
 
 ```text
-Chạy workflow infra-change. Môi trường: dev.
+/iac-infra-change Môi trường: dev.
 Thêm CloudWatch alarm DatabaseConnections > 70% max_connections cho RDS demo-shop-dev,
 gửi vào SNS topic mới demo-shop-dev-alerts. Code trong infra/terraform. (Từ postmortem INC-2026-12-10, việc #1)
 ```
@@ -105,4 +105,4 @@ Thế là vòng lặp khép lại: sự cố → postmortem → thay đổi hạ
 | 4 | SLO, burn-rate alert có unit test, dashboard, runbook |
 | 5 | Xử lý sự cố có cấu trúc, postmortem blameless, biến bài học thành thay đổi |
 
-Muốn thử tiếp: chạy `iac-agent:workflow:cost-audit`, `security-review` hoặc `drift-detection` trên chính demo này.
+Tiếp theo: [Bước 6: Nhiều agent cùng đánh giá](06-danh-gia-da-chieu.md), dùng chính việc #3 của postmortem.

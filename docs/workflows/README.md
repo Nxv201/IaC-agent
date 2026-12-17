@@ -21,35 +21,50 @@ phải qua trước khi sang giai đoạn tiếp.
 
 | Workflow | Gọi bằng | Dùng khi | Giải thích |
 |----------|----------|----------|------------|
-| infra-change | `iac-agent:workflow:infra-change` | Mọi thay đổi tài nguyên AWS hoặc Kubernetes | [Đọc](infra-change.md) |
-| incident-response | `iac-agent:workflow:incident-response` | Có cảnh báo hoặc người dùng báo lỗi | [Đọc](incident-response.md) |
-| drift-detection | `iac-agent:workflow:drift-detection` | Kiểm tra định kỳ hạ tầng có khớp code | [Đọc](drift-detection.md) |
-| cost-audit | `iac-agent:workflow:cost-audit` | Rà soát chi phí hằng tháng | [Đọc](cost-audit.md) |
-| security-review | `iac-agent:workflow:security-review` | Rà soát bảo mật định kỳ | [Đọc](security-review.md) |
-| new-service-onboarding | `iac-agent:workflow:new-service-onboarding` | Đưa một service mới lên production | [Đọc](new-service-onboarding.md) |
+| infra-change | `/iac-infra-change` | Mọi thay đổi tài nguyên AWS hoặc Kubernetes | [Đọc](infra-change.md) |
+| incident-response | `/iac-incident-response` | Có cảnh báo hoặc người dùng báo lỗi | [Đọc](incident-response.md) |
+| drift-detection | `/iac-drift-detection` | Kiểm tra định kỳ hạ tầng có khớp code | [Đọc](drift-detection.md) |
+| cost-audit | `/iac-cost-audit` | Rà soát chi phí hằng tháng | [Đọc](cost-audit.md) |
+| security-review | `/iac-security-review` | Rà soát bảo mật định kỳ | [Đọc](security-review.md) |
+| new-service-onboarding | `/iac-new-service-onboarding` | Đưa một service mới lên production | [Đọc](new-service-onboarding.md) |
 
 ### Workflow cho SRE
 
 | Workflow | Gọi bằng | Dùng khi | Giải thích |
 |----------|----------|----------|------------|
-| observability-setup | `iac-agent:workflow:observability-setup` | Dựng Prometheus, Alertmanager, Grafana | [Đọc](observability-setup.md) |
-| slo-definition | `iac-agent:workflow:slo-definition` | Đặt SLO và cảnh báo burn rate cho một service | [Đọc](slo-definition.md) |
-| alert-tuning | `iac-agent:workflow:alert-tuning` | Bị gọi quá nhiều, hoặc định kỳ 2–4 tuần | [Đọc](alert-tuning.md) |
-| postmortem | `iac-agent:workflow:postmortem` | Sau sự cố lớn | [Đọc](postmortem.md) |
-| capacity-review | `iac-agent:workflow:capacity-review` | Mỗi quý hoặc trước đợt cao điểm | [Đọc](capacity-review.md) |
+| observability-setup | `/iac-observability-setup` | Dựng Prometheus, Alertmanager, Grafana | [Đọc](observability-setup.md) |
+| slo-definition | `/iac-slo-definition` | Đặt SLO và cảnh báo burn rate cho một service | [Đọc](slo-definition.md) |
+| alert-tuning | `/iac-alert-tuning` | Bị gọi quá nhiều, hoặc định kỳ 2–4 tuần | [Đọc](alert-tuning.md) |
+| postmortem | `/iac-postmortem` | Sau sự cố lớn | [Đọc](postmortem.md) |
+| capacity-review | `/iac-capacity-review` | Mỗi quý hoặc trước đợt cao điểm | [Đọc](capacity-review.md) |
+
+### Chọn giữa nhiều phương án
+
+| Workflow | Gọi bằng | Dùng khi | Giải thích |
+|----------|----------|----------|------------|
+| multi-review | `/iac-multi-review` | Có nhiều cách làm và cần chọn cách tốt nhất với nguồn lực cụ thể | [Đọc](multi-review.md) |
 
 Thứ tự nên dùng khi mới bắt đầu: observability-setup → slo-definition (từng service) → alert-tuning (định kỳ); postmortem và capacity-review khi cần.
 
-Định nghĩa đầy đủ (cho agent đọc) nằm trong thư mục [`workflows/`](../../workflows/README.md).
+Định nghĩa đầy đủ (cho agent đọc) là các skill `skills/iac-<tên>/SKILL.md`, danh sách ở [`workflows/README.md`](../../workflows/README.md).
 
 ## Cách gọi
 
+Mỗi workflow là một **skill** của Claude Code, nên có hai cách gọi:
+
 ```text
-Chạy workflow infra-change. Môi trường: staging.
-Tăng số node tối đa của node group general trong cluster eks-staging từ 6 lên 10.
+/iac-infra-change Môi trường: staging. Tăng số node tối đa của node group general trong cluster eks-staging từ 6 lên 10.
 ```
 
-`platform-lead` sẽ chạy từng giai đoạn và báo lại sau mỗi cổng.
+```text
+Môi trường staging: tăng số node tối đa của node group general trong eks-staging từ 6 lên 10.
+```
+
+Cách thứ hai không cần nhớ tên lệnh: Claude đọc mô tả của các skill và tự chọn `iac-infra-change`.
+Bạn chỉ giao việc **một lần**. Sau đó phiên chính của Claude Code tự chạy từng giai đoạn: gọi
+`platform-lead` lập kế hoạch, gọi các agent chuyên môn như subagent (review chạy song song), tự
+kiểm tra từng cổng, và chỉ dừng lại hỏi bạn ở cổng cần người duyệt hoặc khi một cổng trượt.
+Xem [các agent phối hợp thế nào](../concepts/multi-agent-collaboration.md).
 
 ## Workflow gọi lẫn nhau
 

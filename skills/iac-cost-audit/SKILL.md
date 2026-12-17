@@ -1,8 +1,10 @@
 ---
-name: cost-audit
+name: iac-cost-audit
 description: "Monthly cost review: explain where money went and why it moved, find waste and rightsizing, check tag coverage, rank savings by value, risk and effort, and route the changes. Read-only."
-trigger: iac-agent:workflow:cost-audit
-version: 0.1.0
+trigger: /iac-cost-audit
+argument-hint: "[environment] [what to do]"
+type: workflow
+version: 0.2.0
 max_permission_level: L0
 agents_used: [platform-lead, finops-analyst, sre-engineer, cloud-architect, iac-engineer, mlops-engineer]
 inputs:
@@ -12,6 +14,13 @@ outputs: [cost_report, savings_backlog, follow_up_changes]
 ---
 
 # Cost Audit Workflow
+
+> **How to run.** You (the main Claude Code session) are the orchestrator. Follow the
+> `iac-orchestration` skill (`${CLAUDE_SKILL_DIR}/../iac-orchestration/SKILL.md`): post the stage plan,
+> run each stage by calling the named subagents with the Agent tool (independent ones in parallel),
+> check every gate yourself, keep the state snapshot, and stop at human gates. Never run commands above L1.
+>
+> Request: $ARGUMENTS
 
 ```text
 COLLECT → EXPLAIN → FIND WASTE → TAG COVERAGE → RISK CHECK → PRIORITISE → ROUTE
