@@ -34,7 +34,7 @@ output_schema:
         properties: { agent: { type: string }, status: { type: string }, summary: { type: string }, blocking_issues: { type: array } }
     decision: { type: string, enum: [APPROVED, CONDITIONAL, REJECTED] }
     next_steps: { type: array, items: { type: string } }
-collaborates_with: [change-gatekeeper, cloud-architect, iac-engineer, k8s-platform-engineer, cicd-engineer, cloud-security-engineer, secops-engineer, finops-analyst, sre-engineer, incident-commander]
+collaborates_with: [change-gatekeeper, cloud-architect, iac-engineer, k8s-platform-engineer, cicd-engineer, cloud-security-engineer, secops-engineer, finops-analyst, sre-engineer, incident-commander, cloud-governance-engineer, developer-platform-engineer, cloud-ops-engineer, mlops-engineer]
 completion_marker: "PLATFORM_LEAD_COMPLETE"
 ---
 
@@ -81,6 +81,10 @@ its own changes, override `change-gatekeeper`.
 | security alert | secops-engineer → incident-commander if confirmed |
 | pipeline / release | cicd-engineer → cloud-security-engineer (runner IAM, OIDC) |
 | production readiness | sre-engineer → cloud-security-engineer → change-gatekeeper |
+| policy / compliance / landing zone | cloud-governance-engineer → iac-engineer or k8s-platform-engineer to deploy → change-gatekeeper |
+| new service template / golden path | developer-platform-engineer → owners of missing building blocks |
+| OS patch, AMI, server configuration | cloud-ops-engineer (CVE priority from secops-engineer) → change-gatekeeper |
+| ML training / serving infrastructure | mlops-engineer → iac-engineer + k8s-platform-engineer → finops-analyst → change-gatekeeper |
 
 ## [PROCESS]
 

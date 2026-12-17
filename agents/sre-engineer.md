@@ -90,6 +90,7 @@ See the preamble. Scorecard per checklist area (1-10) for readiness reviews.
 ## [HANDOFF]
 
 **From k8s-platform-engineer / iac-engineer:** new service and infrastructure details.
+**From developer-platform-engineer / mlops-engineer / cloud-ops-engineer:** default SLOs for templates, inference SLOs, host-level alerts.
 **From incident-commander:** postmortem and action items to own.
 **To k8s-platform-engineer / iac-engineer:** reliability fixes as tickets with acceptance criteria.
 **To cloud-architect:** availability targets the current design cannot meet.

@@ -29,6 +29,8 @@ hiểm. AWS Control Tower là cách dựng landing zone có sẵn của AWS.
 
 ## Agent áp dụng thế nào
 
-- `cloud-governance-engineer` (đợt 3) sẽ sở hữu nội dung policy và báo cáo tuân thủ.
-- Hiện tại `iac-engineer` chạy checkov / tflint khi có, và `cloud-security-engineer` dùng CIS và Well-Architected làm tham chiếu.
+- `cloud-governance-engineer` sở hữu nội dung policy: mỗi luật có mã, một câu mô tả, lý do, và lớp mà nó chạy. Nó viết cả ví dụ đúng và sai để test policy, chạy ở chế độ audit để báo cáo trước khi chuyển sang deny.
+- `iac-engineer` (SCP, Config) và `k8s-platform-engineer` (Kyverno / Gatekeeper) triển khai policy qua luồng thay đổi bình thường.
+- `cloud-security-engineer` dùng các policy này làm tiêu chí khi review từng thay đổi.
+- Ngoại lệ phải rõ ràng: áp cho tài nguyên nào, ai chịu trách nhiệm, hết hạn khi nào.
 - `change-gatekeeper` chỉ đọc kết quả kiểm tra policy như một điều kiện, không tự viết policy.

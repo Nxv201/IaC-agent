@@ -34,8 +34,14 @@ Chi tiết mức quyền L0 đến L4 và các Iron Laws nằm trong
 | [finops-analyst](agents/finops-analyst.md) | `iac-agent:finops-analyst` | Ước tính chi phí của plan, kiểm toán chi phí, rightsizing | L0 |
 | [secops-engineer](agents/secops-engineer.md) | `iac-agent:secops-engineer` | Phân loại cảnh báo bảo mật, điều tra, đề xuất cô lập | L0 |
 
-Đợt 3 (theo nhu cầu): `cloud-governance-engineer`, `developer-platform-engineer`,
-`cloud-ops-engineer`, `mlops-engineer`.
+### Đợt 3
+
+| Agent | Gọi bằng | Vai trò | Quyền |
+|-------|----------|---------|-------|
+| [cloud-governance-engineer](agents/cloud-governance-engineer.md) | `iac-agent:cloud-governance-engineer` | Policy as code, landing zone, chuẩn tag, báo cáo tuân thủ | L1 |
+| [developer-platform-engineer](agents/developer-platform-engineer.md) | `iac-agent:developer-platform-engineer` | Template dịch vụ, golden path, service catalog | L1 |
+| [cloud-ops-engineer](agents/cloud-ops-engineer.md) | `iac-agent:cloud-ops-engineer` | AMI chuẩn, vá hệ điều hành theo đợt, quản lý cấu hình máy ảo | L1 |
+| [mlops-engineer](agents/mlops-engineer.md) | `iac-agent:mlops-engineer` | Hạ tầng GPU, huấn luyện, model serving, kiểm soát chi phí GPU | L1 |
 
 ## Luồng một thay đổi hạ tầng
 

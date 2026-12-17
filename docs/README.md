@@ -26,7 +26,10 @@ agent áp dụng nó.
 | 9 | [Xử lý sự cố](concepts/incident-response.md) | Mức độ, vai trò chỉ huy, postmortem | incident-commander |
 | 10 | [SecOps và phân loại cảnh báo](concepts/secops-triage.md) | Khi có dấu hiệu bị tấn công | secops-engineer |
 | 11 | [FinOps](concepts/finops.md) | Hiểu và kiểm soát chi phí cloud | finops-analyst |
-| 12 | [Policy as code](concepts/policy-as-code.md) | Luật của tổ chức chạy tự động | cloud-governance-engineer (đợt 3) |
+| 12 | [Policy as code và landing zone](concepts/policy-as-code.md) | Luật của tổ chức chạy tự động | cloud-governance-engineer |
+| 13 | [Nền tảng cho developer (IDP) và golden path](concepts/internal-developer-platform.md) | Giúp dev tự phục vụ mà vẫn đúng chuẩn | developer-platform-engineer |
+| 14 | [Quản lý máy ảo: AMI, vá lỗi, cấu hình](concepts/vm-fleet-management.md) | Khi còn chạy EC2 | cloud-ops-engineer |
+| 15 | [MLOps: hạ tầng cho machine learning](concepts/mlops-infrastructure.md) | GPU, huấn luyện, serving | mlops-engineer |
 
 ## Quy ước
 

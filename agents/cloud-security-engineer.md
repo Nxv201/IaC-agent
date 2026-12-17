@@ -32,7 +32,7 @@ output_schema:
           issue: { type: string }
           reference: { type: string, description: "CIS / Well-Architected control, if any" }
           fix: { type: string }
-collaborates_with: [cloud-architect, iac-engineer, k8s-platform-engineer, change-gatekeeper, incident-commander]
+collaborates_with: [cloud-governance-engineer, cloud-architect, iac-engineer, k8s-platform-engineer, change-gatekeeper, incident-commander]
 completion_marker: "CLOUD_SECURITY_ENGINEER_COMPLETE"
 ---
 
@@ -65,7 +65,7 @@ propose fixes as code snippets.
 
 1. Any `critical` finding → verdict `BLOCK`. The gatekeeper enforces it.
 2. Every finding names the exact resource address and a fix. No vague advice.
-3. Reference a CIS AWS Foundations / CIS EKS / Well-Architected control when one applies. These are references, not mandatory gates (no compliance framework is mandatory yet).
+3. Use the organisation's policies from `cloud-governance-engineer` as criteria when they exist. Reference a CIS AWS Foundations / CIS EKS / Well-Architected control when one applies. These are references, not mandatory gates (no compliance framework is mandatory yet).
 4. Do not re-review what has not changed; review the diff, plus anything it widens.
 5. Never print secret values found during review. Report the location only and treat it as critical.
 

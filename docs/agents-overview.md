@@ -19,9 +19,13 @@ nhau và bạn luôn biết hỏi ai.
 | Quản trị | `cloud-security-engineer` | "Thay đổi này có an toàn không?" | L0, có quyền chặn |
 | Quản trị | `secops-engineer` | "Cảnh báo này có phải bị tấn công thật không?" | L0 |
 | Quản trị | `finops-analyst` | "Việc này tốn bao nhiêu tiền?" | L0 |
+| Quản trị | `cloud-governance-engineer` | "Luật của tổ chức đã thành code và được tuân thủ chưa?" | L1 |
+| Xây dựng | `developer-platform-engineer` | "Dev tạo service mới nhanh và đúng chuẩn bằng cách nào?" | L1 |
+| Vận hành | `cloud-ops-engineer` | "Máy ảo đã được vá và cấu hình đúng chưa?" | L1 |
+| Xây dựng | `mlops-engineer` | "Model chạy ở đâu, trên GPU nào, tốn bao nhiêu?" | L1 |
 
-Đợt 3 (theo nhu cầu): `cloud-governance-engineer`, `developer-platform-engineer`,
-`cloud-ops-engineer`, `mlops-engineer`.
+Bốn agent cuối thuộc đợt 3: chỉ cần khi bạn có nhiều account, nhiều nhóm dev, nhiều EC2,
+hoặc workload ML.
 
 ## Luồng một thay đổi hạ tầng
 
@@ -64,5 +68,11 @@ cảnh báo / người dùng báo lỗi
 | GuardDuty báo hành vi lạ lúc 2 giờ sáng | `secops-engineer` |
 | Ai điều phối khi sự cố bảo mật đã xác nhận | `incident-commander` (secops lo phần điều tra) |
 | Chọn RDS Multi-AZ hay Aurora | `cloud-architect` (finops cho con số) |
+| Viết luật "mọi bucket phải mã hóa" cho cả tổ chức | `cloud-governance-engineer` |
+| Review một bucket cụ thể trong PR có mã hóa chưa | `cloud-security-engineer` |
+| Tạo ASG, launch template | `iac-engineer` |
+| Vá hệ điều hành, dựng AMI mới | `cloud-ops-engineer` |
+| Template "tạo service mới trong 1 lệnh" | `developer-platform-engineer` |
+| Node pool GPU, serving model | `mlops-engineer` (iac và k8s-platform triển khai) |
 
 Chi tiết từng agent nằm trong thư mục [`agents/`](../agents).
