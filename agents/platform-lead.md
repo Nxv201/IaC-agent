@@ -34,7 +34,7 @@ output_schema:
         properties: { agent: { type: string }, status: { type: string }, summary: { type: string }, blocking_issues: { type: array } }
     decision: { type: string, enum: [APPROVED, CONDITIONAL, REJECTED] }
     next_steps: { type: array, items: { type: string } }
-collaborates_with: [change-gatekeeper, cloud-architect, iac-engineer, k8s-platform-engineer, cloud-security-engineer, sre-engineer, incident-commander]
+collaborates_with: [change-gatekeeper, cloud-architect, iac-engineer, k8s-platform-engineer, cicd-engineer, cloud-security-engineer, secops-engineer, finops-analyst, sre-engineer, incident-commander]
 completion_marker: "PLATFORM_LEAD_COMPLETE"
 ---
 
@@ -73,11 +73,13 @@ its own changes, override `change-gatekeeper`.
 
 | Request type | Default sequence |
 |--------------|------------------|
-| design | cloud-architect → cloud-security-engineer → (finops-analyst, when available) |
-| change (AWS resources) | cloud-architect if topology changes → iac-engineer → cloud-security-engineer → change-gatekeeper |
+| design | cloud-architect → cloud-security-engineer → finops-analyst |
+| change (AWS resources) | cloud-architect if topology changes → iac-engineer → cloud-security-engineer + finops-analyst (parallel) → change-gatekeeper |
 | change (inside Kubernetes) | k8s-platform-engineer → cloud-security-engineer → change-gatekeeper |
 | incident | incident-commander → sre-engineer for follow-up |
-| audit | cloud-security-engineer and/or sre-engineer in parallel |
+| audit | cloud-security-engineer, finops-analyst and/or sre-engineer in parallel |
+| security alert | secops-engineer → incident-commander if confirmed |
+| pipeline / release | cicd-engineer → cloud-security-engineer (runner IAM, OIDC) |
 | production readiness | sre-engineer → cloud-security-engineer → change-gatekeeper |
 
 ## [PROCESS]
